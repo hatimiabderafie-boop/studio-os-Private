@@ -21,6 +21,7 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel + local | non |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | local / serveur uniquement | **oui** |
+| `ANTHROPIC_API_KEY` | Vercel (agent personnel) | **oui** |
 
 ## Supabase (une fois)
 
