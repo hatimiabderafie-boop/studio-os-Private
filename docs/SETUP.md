@@ -22,6 +22,7 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) + Vercel (images du portail client), type Sensitive | **oui** |
 | `ANTHROPIC_API_KEY` | Vercel (agent personnel) + Fly (lecteurs du plan) | **oui** |
+| `GITHUB_DISPATCH_TOKEN` | Vercel (lancer le worker GitHub Actions, droit Actions : write sur le repo) | **oui** |
 | `FLY_API_TOKEN` | Vercel (réveiller le worker) | **oui** |
 | `FLY_WORKER_APP` | Vercel (`studio-os-worker`) | non |
 | `SUPABASE_URL` | Fly (worker) | non |
@@ -50,5 +51,5 @@ npm run dev
 
 ## Worker média (Phase 2+)
 
-Voir `worker/README.md`. Résumé : `fly launch --no-deploy` dans `worker/`, secrets avec `fly secrets set`, puis `fly deploy`.
+Deux options (voir `worker/README.md`) : GitHub Actions (gratuit, `.github/workflows/worker.yml`, secrets du repo `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`) ou Fly.io. Résumé : `fly launch --no-deploy` dans `worker/`, secrets avec `fly secrets set`, puis `fly deploy`.
 Le worker s'arrête seul après 10 min sans job ; l'app le réveille à chaque nouveau job (`FLY_API_TOKEN`).
