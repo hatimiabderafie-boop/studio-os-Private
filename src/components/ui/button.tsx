@@ -5,22 +5,22 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-acc text-white border-acc shadow-[0_2px_8px_rgb(47_91_255/0.25)] hover:bg-acc-dark hover:border-acc-dark",
-  secondary: "bg-white text-ink border-line hover:bg-slate-50 hover:border-slate-300",
-  ghost: "bg-transparent text-mute border-transparent hover:bg-slate-100 hover:text-ink",
-  danger: "bg-white text-bad border-red-200 hover:bg-bad-soft",
+  // Seul bouton en couleur : l'action principale.
+  primary: "bg-acc text-white border-acc hover:bg-acc-hover hover:border-acc-hover",
+  secondary: "bg-surface text-fg border-line hover:bg-raised hover:border-line-strong",
+  ghost: "bg-transparent text-mute border-transparent hover:bg-raised hover:text-fg",
+  danger: "bg-transparent text-bad border-bad/30 hover:bg-bad/10",
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-[42px] px-4 text-sm",
-  lg: "min-h-[52px] px-6 text-[15px]",
+  md: "min-h-[38px] px-3.5 text-[13.5px]",
+  lg: "min-h-[46px] px-5 text-[14.5px]",
 };
 
 export function buttonClass(variant: Variant = "secondary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-[10px] border font-semibold transition-colors",
-    "disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none",
+    "inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors",
+    "disabled:cursor-not-allowed disabled:opacity-40",
     variants[variant],
     sizes[size],
     className,

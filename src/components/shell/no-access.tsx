@@ -7,7 +7,7 @@ export function NoAccess({ email }: { email: string }) {
     <div className="grid min-h-dvh place-items-center p-4">
       <Card className="grid w-full max-w-sm gap-4 p-6 text-center">
         <h1 className="text-xl">Accès refusé</h1>
-        <p className="text-sm text-mute">
+        <p className="text-[13.5px] text-mute">
           {email} n&apos;est pas dans l&apos;équipe Studio OS.
         </p>
         <form action={signOut}>

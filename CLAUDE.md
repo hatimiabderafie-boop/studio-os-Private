@@ -110,8 +110,11 @@ Chaque contrôle est fait par un appel Claude séparé qui n'a pas produit l'él
 
 ## 9. Design
 
-- Menu latéral sombre (#0f172a), fond gris clair (#f4f6fb), cartes blanches à coins arrondis (14 px), bleu action #2f5bff, statuts en couleurs : vert validé, orange à faire, rouge bloqué, violet en réserve.
-- Polices : Inter Tight (titres) + Inter.
+- **Dark mode uniquement**, palette noir / blanc professionnelle (style Linear, Vercel dashboard, Notion). Décision d'Abderafie du 10/12/2026 : l'ancien thème clair (fond #f4f6fb, menu #0f172a) est abandonné.
+- Couleurs (tokens dans `src/app/globals.css`) : fond #09090b, menu et barres #0e0e11, cartes #131316, survol/actif #1c1c21, bordures #232329, texte #ededef, texte secondaire #8f8f99.
+- **Bleu #3d6bff uniquement pour le bouton d'action principale (CTA)**, et pour les statuts. Élément actif du menu ou d'un onglet : gris clair sur fond #1c1c21, jamais bleu.
+- Statuts en pastille avec point : vert validé, orange à faire, rouge bloqué, violet en réserve, bleu info.
+- Cartes à bordure fine, sans ombre, coins 12 px. Polices : Inter Tight (titres) + Inter.
 - Une page = une chose à faire. Peu d'éléments. Grands boutons pour l'action principale. Mobile d'abord pour la validation et l'agent.
 - Projet : en-tête (nom, chips, barre de crédits) → 4 étapes cliquables → contenu de l'étape avec une grande action en haut.
 

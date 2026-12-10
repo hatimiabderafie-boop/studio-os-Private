@@ -25,7 +25,7 @@ export function Confirm() {
     return (
       <>
         <h1 className="text-xl">Lien expiré ou déjà utilisé</h1>
-        <p className="text-sm text-mute">Demande un nouveau lien.</p>
+        <p className="text-[13.5px] text-mute">Demande un nouveau lien.</p>
         <Link href="/connexion" className={buttonClass("primary", "lg")}>
           Nouveau lien
         </Link>

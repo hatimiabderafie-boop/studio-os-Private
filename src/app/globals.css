@@ -1,51 +1,57 @@
 @import "tailwindcss";
 
-/* Studio OS — design §9 : menu sombre, fond gris clair, cartes blanches, bleu action. */
+/* Studio OS — design §9 : dark mode uniquement, palette noir / blanc.
+   Le bleu est réservé à l'action principale (CTA) et aux statuts. */
 @theme {
-  --color-bg: #f4f6fb;
-  --color-ink: #0f172a;
-  --color-mute: #64748b;
-  --color-line: #e5e8ef;
-  --color-side: #0f172a;
-  --color-side-hover: #1e293b;
-  --color-acc: #2f5bff;
-  --color-acc-dark: #1e40ff;
-  --color-acc-soft: #eef2ff;
-  --color-ok: #16a34a;
-  --color-ok-soft: #e8f7ee;
-  --color-warn: #d97706;
-  --color-warn-soft: #fff5e6;
-  --color-bad: #dc2626;
-  --color-bad-soft: #fdecec;
-  --color-vio: #7c3aed;
-  --color-vio-soft: #f3edff;
+  --color-bg: #09090b;          /* fond de page */
+  --color-panel: #0e0e11;       /* menu latéral, barres */
+  --color-surface: #131316;     /* cartes */
+  --color-raised: #1c1c21;      /* survol, élément actif */
+  --color-line: #232329;        /* bordures */
+  --color-line-strong: #33333b; /* bordures au survol */
+  --color-fg: #ededef;          /* texte principal */
+  --color-mute: #8f8f99;        /* texte secondaire */
+  --color-faint: #5f5f6a;       /* texte tertiaire */
 
-  --radius-card: 14px;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.04);
+  --color-acc: #3d6bff;         /* CTA */
+  --color-acc-hover: #5a82ff;
+
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+  --color-vio: #a78bfa;
+  --color-info: #7aa2ff;
+
+  --radius-card: 12px;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   background: var(--color-bg);
-  color: var(--color-ink);
-  font-size: 15px;
+  color: var(--color-fg);
+  font-size: 14.5px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   text-wrap: balance;
+}
+
+::selection {
+  background: rgb(61 107 255 / 0.35);
 }
 
 :focus-visible {
