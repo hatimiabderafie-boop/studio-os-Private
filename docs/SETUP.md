@@ -20,7 +20,7 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel + local | non |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) uniquement | **oui** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) + Vercel (images du portail client), type Sensitive | **oui** |
 | `ANTHROPIC_API_KEY` | Vercel (agent personnel) + Fly (lecteurs du plan) | **oui** |
 | `FLY_API_TOKEN` | Vercel (réveiller le worker) | **oui** |
 | `FLY_WORKER_APP` | Vercel (`studio-os-worker`) | non |

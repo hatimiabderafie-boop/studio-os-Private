@@ -2,6 +2,8 @@ import "server-only";
 import type Anthropic from "@anthropic-ai/sdk";
 import type { createClient } from "@/lib/supabase/server";
 import { JOURNAL_TYPES, LIVRABLES, livrableLabel, stepState, STEPS } from "@/lib/domain";
+import { requestPlan3d, validatePath } from "@/app/(studio)/projets/[id]/plan3d-actions";
+import { requestImages, setValidation } from "@/app/(studio)/projets/[id]/images-actions";
 
 type Supa = Awaited<ReturnType<typeof createClient>>;
 export type ToolOutcome = { result: unknown; navigate?: string; changed?: boolean };
@@ -80,14 +82,15 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: "valider",
     description:
-      "Valide une étape. `brief` = valide le brief. `trajet`, `image_moi`, `image_client` arrivent avec les phases suivantes. Ne valide `image_client` que si Abderafie dit que le client a validé.",
+      "Valide une étape. `brief` = le brief ; `trajet` = le trajet caméra (seulement si Abderafie a regardé la vue de dessus et les aperçus) ; `image_moi` / `image_client` = une image réaliste, numéro dans `image`. Ne valide `image_client` que si Abderafie dit que le client a validé.",
     input_schema: {
       type: "object",
       properties: {
         projet: { type: "string" },
         quoi: { type: "string", enum: ["brief", "trajet", "image_moi", "image_client"] },
+        image: { anyOf: [{ type: "integer" }, { type: "null" }], description: "Numéro de l'image (image_moi / image_client), sinon null." },
       },
-      required: ["projet", "quoi"],
+      required: ["projet", "quoi", "image"],
       additionalProperties: false,
     },
     strict: true,
@@ -275,7 +278,16 @@ export async function runTool(supabase: Supa, name: string, input: Row): Promise
       const f = await findProject(supabase, String(input.projet ?? ""));
       if (!f.project) return { result: f };
       const p = f.project;
-      if (input.quoi !== "brief") return { result: { error: "Cette validation arrive avec les prochaines phases (pas encore disponible)." } };
+      if (input.quoi === "trajet") {
+        const r = await validatePath(p.id as string);
+        return { result: r, changed: !r.error };
+      }
+      if (input.quoi === "image_moi" || input.quoi === "image_client") {
+        const { data: shot } = await supabase.from("shots").select("id").eq("project_id", p.id as string).eq("n", Number(input.image)).maybeSingle();
+        if (!shot) return { result: { error: `Image ${input.image ?? "?"} introuvable.` } };
+        const r = await setValidation(p.id as string, shot.id, input.quoi === "image_moi" ? "me" : "client", true);
+        return { result: r, changed: !r.error };
+      }
       if (p.brief_ok) return { result: { ok: true, deja: true } };
       const manque: string[] = [];
       if ((p.livrable === "walkthrough" || p.livrable === "plan_3d") && !p.plan_path) manque.push("plan 2D");
@@ -289,11 +301,20 @@ export async function runTool(supabase: Supa, name: string, input: Row): Promise
     case "lancer_production": {
       const f = await findProject(supabase, String(input.projet ?? ""));
       if (!f.project) return { result: f };
-      const phase = { plan3d: 2, images: 3, videos: 4, montage: 4 }[String(input.action)] ?? 2;
+      const id = f.project.id as string;
+      if (input.action === "plan3d") {
+        const r = await requestPlan3d(id);
+        return { result: { lance: !r.error, ...r }, changed: !r.error };
+      }
+      if (input.action === "images") {
+        if (!input.confirme) return { result: { lance: false, raison: "Annonce d'abord le coût et attends un OUI clair." } };
+        const r = await requestImages(id, null);
+        return { result: { lance: false, ...r } };
+      }
       return {
         result: {
           lance: false,
-          raison: `Le worker « ${input.action} » n'est pas encore installé (Phase ${phase}). Rien n'a été lancé, rien n'a été dépensé.`,
+          raison: `« ${input.action} » arrive avec la Phase 4 (clé Higgsfield nécessaire). Rien n'a été lancé, rien n'a été dépensé.`,
         },
       };
     }

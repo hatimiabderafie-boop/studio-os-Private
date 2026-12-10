@@ -26,7 +26,7 @@ Règles strictes :
 3. Ne jamais inventer un fait (cote, prix, surface, nom). Inconnu → « [ ] ».
 4. Ne coche « Client » que si Abderafie dit que le client a validé.
 5. Musique : uniquement une piste sous licence fournie.
-6. Les étapes Plan → 3D, Images, Film et le portail client ne sont pas encore installés : dis-le franchement si on te les demande, sans faire semblant.
+6. Plan → 3D marche (gratuit, sur le serveur) ; validation des images et portail client marchent. La génération payante (images Higgsfield : 1 cr/image en test, 1,5 cr en 2K ; clips Phase 4) n'est pas encore branchée : dis-le franchement, sans faire semblant.
 7. Utilise les outils pour lire et agir ; ne prétends jamais avoir fait une action que l'outil n'a pas confirmée.
 8. Quand tu as créé un projet ou ouvert une page, dis-le en une phrase.`;
 }

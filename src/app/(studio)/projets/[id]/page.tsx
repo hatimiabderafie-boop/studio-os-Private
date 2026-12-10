@@ -14,6 +14,8 @@ import { RefsManager } from "@/components/brief/refs-manager";
 import { BriefTextForm } from "@/components/brief/brief-text-form";
 import { BriefAction } from "@/components/brief/brief-action";
 import { Plan3dStep } from "@/components/plan3d/plan3d-step";
+import { ImagesStep } from "@/components/images/images-step";
+import type { ShotRow } from "@/lib/data";
 
 export async function generateMetadata({ params }: PageProps<"/projets/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -21,11 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/projets/[id]">): 
   return { title: data?.project.nom ?? "Projet" };
 }
 
-const NEXT_PHASE: Record<Exclude<StepKey, "brief" | "plan3d">, { title: string; text: string }> = {
-  images: {
-    title: "Images",
-    text: "Images réalistes, validation moi + client, portail client. Arrive en Phase 3.",
-  },
+const NEXT_PHASE: Record<Exclude<StepKey, "brief" | "plan3d" | "images">, { title: string; text: string }> = {
   film: {
     title: "Film",
     text: "Clips, montage et livraison. Arrive en Phase 4.",
@@ -39,11 +37,14 @@ export default async function ProjetPage({ params, searchParams }: PageProps<"/p
   if (!data) notFound();
   const { project, refs } = data;
 
-  const { done, open, current } = stepState(project);
+  const supabase = await createClient();
+  const { data: shotRows } = await supabase.from("shots").select("*").eq("project_id", project.id).order("n");
+  const shots = (shotRows ?? []) as ShotRow[];
+  const imagesOk = shots.length > 0 && shots.every((s) => s.img_path && s.valid_me && s.valid_client);
+  const { done, open, current } = stepState(project, imagesOk);
   const wanted = STEPS.find((s) => s.key === etape)?.key;
   const selected: StepKey = wanted && open[wanted] ? wanted : current;
 
-  const supabase = await createClient();
   const urls = await signedUrls(supabase, [project.plan_path, ...refs.map((r) => r.path)]);
   const locked = project.brief_ok;
   const needsPlan = ["walkthrough", "plan_3d"].includes(project.livrable);
@@ -84,6 +85,8 @@ export default async function ProjetPage({ params, searchParams }: PageProps<"/p
         </div>
       ) : selected === "plan3d" ? (
         <Plan3dStep project={project} />
+      ) : selected === "images" ? (
+        <ImagesStep project={project} shots={shots} />
       ) : (
         <EmptyState title={NEXT_PHASE[selected].title}>
           <span className="inline-flex items-center gap-1.5">
