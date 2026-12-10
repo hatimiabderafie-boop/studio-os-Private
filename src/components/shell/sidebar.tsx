@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV } from "./nav-items";
 import { Logo } from "./logo";
@@ -39,6 +39,17 @@ export function Sidebar({ email }: { email: string }) {
         <p className="truncate px-2.5 text-[12px] text-faint" title={email}>
           {email}
         </p>
+        <Link
+          href="/reglages"
+          aria-current={isActive("/reglages") ? "page" : undefined}
+          className={cn(
+            "flex min-h-[36px] items-center gap-2.5 rounded-md px-2.5 text-[13.5px] font-medium",
+            isActive("/reglages") ? "bg-raised text-fg" : "text-mute hover:bg-raised/60 hover:text-fg",
+          )}
+        >
+          <Settings className="size-[17px]" strokeWidth={1.75} aria-hidden />
+          Réglages
+        </Link>
         <form action={signOut}>
           <button
             type="submit"
@@ -84,6 +95,10 @@ export function MobileTop({ email }: { email: string }) {
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-panel/95 px-3 py-2 pt-[max(8px,env(safe-area-inset-top))] backdrop-blur md:hidden">
       <Logo />
+      <div className="flex items-center">
+      <Link href="/reglages" aria-label="Réglages" className="grid size-10 place-items-center rounded-md text-mute hover:bg-raised hover:text-fg">
+        <Settings className="size-[18px]" strokeWidth={1.75} aria-hidden />
+      </Link>
       <form action={signOut}>
         <button
           type="submit"
@@ -93,6 +108,7 @@ export function MobileTop({ email }: { email: string }) {
           <LogOut className="size-[18px]" strokeWidth={1.75} aria-hidden />
         </button>
       </form>
+      </div>
     </header>
   );
 }
