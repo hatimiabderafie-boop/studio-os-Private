@@ -1,0 +1,236 @@
+{
+ "name": "projet",
+ "wall_height": 2.8,
+ "wall_thickness": 0.1,
+ "wall_material": "mur_blanc",
+ "ceiling_material": "plafond_blanc",
+ "sun_elevation": 26.0,
+ "sun_rotation": 20.0,
+ "sun_energy": 4.4,
+ "sky_strength": 1.15,
+ "materials": {
+  "mur_blanc": {
+   "kind": "paint",
+   "rgb": [
+    0.875,
+    0.86,
+    0.83
+   ],
+   "roughness": 0.62
+  },
+  "plafond_blanc": {
+   "kind": "paint",
+   "rgb": [
+    0.945,
+    0.945,
+    0.935
+   ],
+   "roughness": 0.72
+  },
+  "carrelage_sejour": {
+   "kind": "tile",
+   "rgb": [
+    0.7,
+    0.645,
+    0.565
+   ],
+   "grout": [
+    0.56,
+    0.535,
+    0.5
+   ],
+   "tile_w": 0.6,
+   "tile_h": 0.6,
+   "roughness": 0.1
+  },
+  "carrelage_cuisine": {
+   "kind": "tile",
+   "rgb": [
+    0.8,
+    0.79,
+    0.77
+   ],
+   "grout": [
+    0.55,
+    0.545,
+    0.53
+   ],
+   "tile_w": 0.3,
+   "tile_h": 0.3,
+   "roughness": 0.08
+  },
+  "carrelage_sdb": {
+   "kind": "tile",
+   "rgb": [
+    0.84,
+    0.85,
+    0.85
+   ],
+   "grout": [
+    0.58,
+    0.59,
+    0.6
+   ],
+   "tile_w": 0.3,
+   "tile_h": 0.3,
+   "roughness": 0.07
+  },
+  "parquet_chambre": {
+   "kind": "parquet",
+   "rgb": [
+    0.38,
+    0.235,
+    0.125
+   ],
+   "plank_w": 0.145,
+   "plank_l": 1.15,
+   "roughness": 0.26
+  },
+  "tissu_gris": {
+   "kind": "paint",
+   "rgb": [
+    0.33,
+    0.335,
+    0.35
+   ],
+   "roughness": 0.85
+  },
+  "bois_fonce": {
+   "kind": "paint",
+   "rgb": [
+    0.16,
+    0.105,
+    0.065
+   ],
+   "roughness": 0.4
+  },
+  "blanc_meuble": {
+   "kind": "paint",
+   "rgb": [
+    0.88,
+    0.875,
+    0.865
+   ],
+   "roughness": 0.3
+  },
+  "tapis_beige": {
+   "kind": "paint",
+   "rgb": [
+    0.6,
+    0.555,
+    0.48
+   ],
+   "roughness": 0.95
+  },
+  "linge_creme": {
+   "kind": "paint",
+   "rgb": [
+    0.8,
+    0.775,
+    0.72
+   ],
+   "roughness": 0.88
+  },
+  "plan_granit": {
+   "kind": "paint",
+   "rgb": [
+    0.19,
+    0.19,
+    0.2
+   ],
+   "roughness": 0.22
+  },
+  "alu_noir": {
+   "kind": "metal",
+   "rgb": [
+    0.11,
+    0.11,
+    0.12
+   ],
+   "roughness": 0.32
+  },
+  "voile_creme": {
+   "kind": "curtain",
+   "rgb": [
+    0.88,
+    0.855,
+    0.79
+   ]
+  },
+  "sol_ext": {
+   "kind": "paint",
+   "rgb": [
+    0.3,
+    0.305,
+    0.27
+   ],
+   "roughness": 0.96
+  },
+  "beton_ext": {
+   "kind": "paint",
+   "rgb": [
+    0.56,
+    0.545,
+    0.52
+   ],
+   "roughness": 0.85
+  },
+  "inox": {
+   "kind": "metal",
+   "rgb": [
+    0.62,
+    0.62,
+    0.63
+   ],
+   "roughness": 0.28
+  }
+ },
+ "frame_material": "alu_noir",
+ "curtain_material": "voile_creme",
+ "skirting_material": "blanc_meuble",
+ "frame_width": 0.055,
+ "skirting_height": 0.085,
+ "exterior": {
+  "cx": 3.7,
+  "cy": 4.4,
+  "ground_material": "sol_ext",
+  "block_material": "beton_ext",
+  "blocks": [
+   {
+    "x": 2.0,
+    "y": -46.0,
+    "w": 34.0,
+    "d": 14.0,
+    "h": 17.0
+   },
+   {
+    "x": 31.0,
+    "y": -34.0,
+    "w": 18.0,
+    "d": 12.0,
+    "h": 23.0
+   },
+   {
+    "x": -42.0,
+    "y": 7.0,
+    "w": 16.0,
+    "d": 24.0,
+    "h": 19.0
+   },
+   {
+    "x": 4.0,
+    "y": 48.0,
+    "w": 28.0,
+    "d": 14.0,
+    "h": 21.0
+   },
+   {
+    "x": 46.0,
+    "y": 14.0,
+    "w": 14.0,
+    "d": 20.0,
+    "h": 15.0
+   }
+  ]
+ }
+}

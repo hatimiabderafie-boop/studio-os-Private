@@ -1,0 +1,15 @@
+# Worker sans port HTTP : il se réveille quand l'app crée un job (API Machines),
+# traite la file, puis s'arrête après 10 min sans travail (on ne paie que le temps de rendu).
+app = "studio-os-worker"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[[restart]]
+  policy = "on-failure"
+  retries = 3
+
+[[vm]]
+  size = "performance-8x"
+  memory = "16gb"

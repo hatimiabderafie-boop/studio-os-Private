@@ -20,8 +20,11 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel + local | non |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | local / serveur uniquement | **oui** |
-| `ANTHROPIC_API_KEY` | Vercel (agent personnel) | **oui** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) uniquement | **oui** |
+| `ANTHROPIC_API_KEY` | Vercel (agent personnel) + Fly (lecteurs du plan) | **oui** |
+| `FLY_API_TOKEN` | Vercel (réveiller le worker) | **oui** |
+| `FLY_WORKER_APP` | Vercel (`studio-os-worker`) | non |
+| `SUPABASE_URL` | Fly (worker) | non |
 
 ## Supabase (une fois)
 
@@ -44,3 +47,8 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 npm install
 npm run dev
 ```
+
+## Worker média (Phase 2+)
+
+Voir `worker/README.md`. Résumé : `fly launch --no-deploy` dans `worker/`, secrets avec `fly secrets set`, puis `fly deploy`.
+Le worker s'arrête seul après 10 min sans job ; l'app le réveille à chaque nouveau job (`FLY_API_TOKEN`).
