@@ -34,3 +34,10 @@ python -m studio_worker.main --once   # traite un job puis s'arrête (nécessite
 ```
 
 Variables utiles : `STUDIO_PREVIEW_STEP` (1 image sur N rendue pour les aperçus, défaut 2), `STUDIO_MAX_FRAMES` (tests).
+
+## Alternative gratuite : GitHub Actions
+
+`.github/workflows/worker.yml` lance le worker (`workflow_dispatch`), il traite la file puis s'arrête.
+1. Repo → Settings → Secrets and variables → Actions : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (et `ANTHROPIC_API_KEY` quand disponible).
+2. Token GitHub à droit fin (Fine-grained, ce repo seulement, **Actions : Read and write**) → Vercel `GITHUB_DISPATCH_TOKEN` (Sensitive).
+Limite : runner 4 CPU, 6 h max par job ; rendu plus lent que Fly performance-8x, suffisant pour les tests.
