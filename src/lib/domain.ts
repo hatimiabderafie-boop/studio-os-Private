@@ -39,7 +39,10 @@ export type Project = {
   finitions: string | null;
   plan_path: string | null;
   plan_sheet: string | null;
+  path_img: string | null;
   path_ok: boolean;
+  path_report: PathReport | null;
+  spec: Record<string, unknown> | null;
   brief_ok: boolean;
   final_path: string | null;
   montant: number | null;
@@ -48,6 +51,17 @@ export type Project = {
   notes: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type PathReport = {
+  verdict: "OK" | "À REFAIRE";
+  errors: string[];
+  warnings: string[];
+  walls_crossed: number;
+  points?: number;
+  segments?: number;
+  seconds_total?: number;
+  fixes?: string[];
 };
 
 export type Client = {

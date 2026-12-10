@@ -13,6 +13,7 @@ import { PlanUpload } from "@/components/brief/plan-upload";
 import { RefsManager } from "@/components/brief/refs-manager";
 import { BriefTextForm } from "@/components/brief/brief-text-form";
 import { BriefAction } from "@/components/brief/brief-action";
+import { Plan3dStep } from "@/components/plan3d/plan3d-step";
 
 export async function generateMetadata({ params }: PageProps<"/projets/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -20,11 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/projets/[id]">): 
   return { title: data?.project.nom ?? "Projet" };
 }
 
-const NEXT_PHASE: Record<Exclude<StepKey, "brief">, { title: string; text: string }> = {
-  plan3d: {
-    title: "Plan → 3D",
-    text: "Lecture du plan, modèle 3D aux cotes, trajet caméra et aperçus. Arrive en Phase 2.",
-  },
+const NEXT_PHASE: Record<Exclude<StepKey, "brief" | "plan3d">, { title: string; text: string }> = {
   images: {
     title: "Images",
     text: "Images réalistes, validation moi + client, portail client. Arrive en Phase 3.",
@@ -85,6 +82,8 @@ export default async function ProjetPage({ params, searchParams }: PageProps<"/p
             <RefsManager projectId={project.id} refs={refs.map((r) => ({ ...r, url: urls[r.path] }))} locked={locked} />
           </Section>
         </div>
+      ) : selected === "plan3d" ? (
+        <Plan3dStep project={project} />
       ) : (
         <EmptyState title={NEXT_PHASE[selected].title}>
           <span className="inline-flex items-center gap-1.5">

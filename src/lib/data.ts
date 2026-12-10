@@ -51,3 +51,48 @@ export async function listJournal(statut?: string): Promise<JournalEntry[]> {
   const { data } = await q;
   return (data ?? []) as JournalEntry[];
 }
+
+export type JobRow = {
+  id: string;
+  action: string;
+  statut: "demandé" | "en cours" | "terminé" | "bloqué" | "erreur";
+  raison: string | null;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+};
+
+export type ShotRow = {
+  id: string;
+  n: number;
+  scene: string | null;
+  action: string | null;
+  move: string | null;
+  move_preview_path: string | null;
+  src_path: string | null;
+  img_path: string | null;
+  valid_me: boolean;
+  valid_client: boolean;
+  note: string | null;
+};
+
+export async function getPipeline(projectId: string, action: string) {
+  const supabase = await createClient();
+  const [{ data: job }, { data: shots }] = await Promise.all([
+    supabase
+      .from("jobs")
+      .select("id, action, statut, raison, created_at, started_at, finished_at")
+      .eq("project_id", projectId)
+      .eq("action", action)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase.from("shots").select("*").eq("project_id", projectId).order("n"),
+  ]);
+  let logs: string[] = [];
+  if (job) {
+    const { data } = await supabase.from("job_logs").select("ligne").eq("job_id", job.id).order("at", { ascending: false }).limit(40);
+    logs = (data ?? []).map((l) => l.ligne as string).reverse();
+  }
+  return { job: (job as JobRow | null) ?? null, logs, shots: (shots ?? []) as ShotRow[] };
+}
