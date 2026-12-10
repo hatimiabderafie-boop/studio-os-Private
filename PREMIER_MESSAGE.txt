@@ -1,0 +1,8 @@
+Lis CLAUDE.md en entier, puis docs/AV-WF-01_Video_Production_Workflow_v5.1.pdf et tous les fichiers de reference/.
+
+Ensuite, avant d'écrire du code :
+1. Résume-moi en 10 lignes maximum ce que tu as compris de Studio OS.
+2. Liste les comptes et clés dont tu as besoin (Supabase, Vercel, Higgsfield API, Claude API, hébergement du worker) et dis-moi où les créer.
+3. Donne-moi le plan de la Phase 0 en phrases courtes.
+
+Attends mon GO avant de commencer la Phase 0. Réponds-moi en darija écrite en lettres latines, termes techniques en français.

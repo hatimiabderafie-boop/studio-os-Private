@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio OS</title>
+<meta name="claude:search" content="Studio OS : poste de production d'un studio vidéo IA immobilier. Chaque projet suit quatre étapes claires : brief avec plan 2D, finitions et images de référence, plan vers 3D, images réalistes à valider avec le client, puis film et montage générés dans le cloud. Bibliothèque AV-WF-01, journal d'évolution, clients et finances. Interface claire avec menu sombre et bleu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de production, net et calme. IDEA: une chaîne de fabrication en 4 postes.
+   PICTURE: la ligne des 4 étapes du projet, chaque poste avec une seule grande action.
+   COLOUR+TYPE: fond gris clair, cartes blanches, menu ardoise, bleu action ; Inter Tight + Inter.
+   LAYOUT: menu à gauche ; liste des projets en cartes ; projet = page entière à onglets d'étapes. */
+:root{color-scheme:light;--bg:#f4f6fb;--line:#e5e8ef;--line2:#eef0f5;--ink:#0f172a;--mute:#64748b;--acc:#2f5bff;--acc2:#1e40ff;--accs:#eef2ff;--ok:#16a34a;--oks:#e8f7ee;--warn:#d97706;--warns:#fff5e6;--bad:#dc2626;--bads:#fdecec;--vio:#7c3aed;--vios:#f3edff;--r:14px;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.04)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+button{cursor:pointer;min-height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 16px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
+button:hover{border-color:#cbd2de;background:#fafbfd}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(47,91,255,.25)}button.pri:hover{background:var(--acc2)}
+button.big{min-height:52px;padding:0 22px;font-size:15px}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.danger{color:var(--bad);border-color:#f5c2c2}
+input,select,textarea{font-size:15px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,91,255,.15)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--acc)}
+a{color:var(--acc)}.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.chip.blue{background:var(--accs);color:#1d4ed8}.chip.ok{background:var(--oks);color:#15803d}.chip.warn{background:var(--warns);color:#b45309}.chip.bad{background:var(--bads);color:#b91c1c}.chip.vio{background:var(--vios);color:#6d28d9}
+.app{display:flex;min-height:100vh}
+.side{flex:0 0 232px;background:#0f172a;color:#cbd5e1;padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px 'Inter Tight',sans-serif;color:#fff;padding:0 8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2f5bff,#7c3aed);display:grid;place-items:center}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:500;color:#cbd5e1;font-size:14.5px}
+.nav a svg{width:18px;height:18px;flex:none;opacity:.8}.nav a:hover{background:#1e293b;color:#fff}.nav a[aria-current]{background:var(--acc);color:#fff}
+.side .pri{margin-top:auto;width:100%}
+.main{flex:1;min-width:0;padding:26px clamp(16px,3vw,40px) 64px;display:flex;flex-direction:column;gap:20px;max-width:1320px}
+.msg{font-size:13px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;align-self:flex-start}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.head h1{font-size:clamp(26px,3vw,32px)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;align-self:flex-start}
+.tabs button{min-height:36px;border:0;background:none;border-radius:9px;font-weight:500;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.empty{background:#fff;border:1px dashed #cbd5e1;border-radius:var(--r);padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:860px){.app{flex-direction:column}.side{position:static;height:auto;flex-basis:auto;padding:12px;gap:10px}.nav{flex-direction:row;overflow-x:auto}.nav a{flex:none}.side .pri{margin-top:0}}
+</style>
+<div class="app">
+<aside class="side">
+  <div class="logo"><i><svg width="16" height="16" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.6"><rect x="3" y="3" width="20" height="20" rx="3"/><path d="M3 14h11V3M14 14v9"/></svg></i>Studio OS</div>
+  <nav class="nav" aria-label="Vues">
+    <a href="#projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg>Projets</a>
+    <a href="#biblio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v16H4zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z"/></svg>Bibliothèque</a>
+    <a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11l3 3v15H6zM9 8h8M9 12h8M9 16h5"/></svg>Journal</a>
+    <a href="#clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-3-3M17 5a3 3 0 0 1 0 6"/></svg>Clients &amp; finances</a>
+  </nav>
+  <button class="pri" id="bNew">+ Nouveau projet</button>
+</aside>
+<main class="main">
+<div class="msg" id="msg" role="status">Connexion à la base…</div>
+
+<style>
+.kp{display:flex;gap:10px;flex-wrap:wrap}
+.kp span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mute)}
+.kp b{display:block;font:700 22px 'Inter Tight',sans-serif;color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.pc{all:unset;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s}
+.pc:hover,.pc:focus-visible{border-color:var(--acc);box-shadow:0 8px 28px rgba(47,91,255,.12)}
+.pc .ph{aspect-ratio:16/8;position:relative;background:linear-gradient(135deg,#1e2a5a,#2f5bff)}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .ph .chip{position:absolute;left:10px;top:10px}
+.pc .bd{padding:14px 16px 16px;display:grid;gap:8px}
+.pc h3{font-size:18px}
+.bar4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar4 i{height:6px;border-radius:3px;background:#e2e8f0}.bar4 i.d{background:var(--ok)}.bar4 i.c{background:var(--acc)}
+.pc .ft{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+</style>
+<section id="v-projets" hidden>
+  <div class="head"><h1>Projets</h1><div class="tabs" id="pf"></div></div>
+  <div class="kp" id="kp" style="margin:16px 0"></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<style>
+.ptop{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.ptop h1{font-size:clamp(26px,3.2vw,34px)}
+.back{min-height:34px;padding:0 10px;border:0;background:none;color:var(--mute);font-weight:500;margin:0 0 6px -10px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.capbar{min-width:220px;display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
+.capbar div{height:8px;border-radius:4px;background:#e2e8f0;overflow:hidden}.capbar div i{display:block;height:100%;background:var(--acc)}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.st b{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:var(--mute);font:700 15px 'Inter Tight',sans-serif}
+.st span{font-weight:700;font-size:15px}.st small{color:var(--mute);font-size:12.5px}
+.st.done b{background:var(--ok);color:#fff}.st[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,91,255,.14)}.st[aria-selected=true] b{background:var(--acc);color:#fff}
+@media(max-width:760px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{display:grid;gap:18px}
+.action{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px}
+.action h2{font-size:20px}.action p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:62ch}
+.run{display:grid;gap:3px;padding:12px 16px;border-radius:12px;background:var(--accs);font-size:13.5px}.run.ok{background:var(--oks)}.run.bad{background:var(--bads)}.run b{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.box{padding:18px;display:grid;gap:12px;align-content:start}.box h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.drop{display:grid;place-items:center;gap:6px;min-height:170px;border:2px dashed #cbd5e1;border-radius:12px;color:var(--mute);text-align:center;padding:16px;cursor:pointer;background:#fafbfd}
+.drop:hover{border-color:var(--acc);color:var(--acc)}
+.planimg{width:100%;max-height:320px;object-fit:contain;border-radius:10px;border:1px solid var(--line2);background:#fafbfd}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ref{display:grid;gap:6px}.ref .im{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:#eef1f6}.ref img{width:100%;height:100%;object-fit:cover}
+.ref .x{position:absolute;top:6px;right:6px;min-height:26px;width:26px;padding:0;border-radius:50%;font-size:13px}
+.ref input{min-height:34px;font-size:13px;padding:5px 9px}
+.addref{aspect-ratio:1;border:2px dashed #cbd5e1;border-radius:10px;display:grid;place-items:center;color:var(--mute);font-weight:600;background:#fafbfd}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.shot.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--oks)}
+.th{position:relative;aspect-ratio:16/9;background:#eef1f6;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.th.v{aspect-ratio:9/16}.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .n{position:absolute;top:8px;left:8px;z-index:1;font:700 12px 'Inter Tight',Inter,sans-serif;background:var(--ink);color:#fff;padding:3px 8px;border-radius:6px}
+.th .chip{position:absolute;top:8px;right:8px;z-index:1}
+.shot .f{padding:10px;display:grid;gap:8px}
+.shot textarea{min-height:0;font-size:13.5px;padding:6px 9px;resize:vertical}
+.vrow{display:flex;gap:6px}.vbtn{flex:1;min-height:38px;font-size:13px}.vbtn[aria-pressed=true]{background:var(--oks);border-color:#9fd8b2;color:#15803d}
+.tools{display:flex;gap:6px;flex-wrap:wrap}.tools button{min-height:34px;font-size:12.5px;padding:0 10px}
+.move{display:grid;gap:6px;padding:10px;border-radius:10px;background:var(--accs);font-size:13px}.move video{width:100%;border-radius:8px;background:#000}
+.final video{width:100%;border-radius:12px;background:#000;display:block}
+details.av summary{cursor:pointer;color:var(--mute);font-size:13.5px}
+</style>
+<section id="v-projet" hidden><div id="pv" style="display:grid;gap:18px"></div></section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.sc{padding:18px;display:grid;gap:10px;align-content:start}.sc h3{font-size:17px}
+.sc pre{margin:0;white-space:pre-wrap;font:13px/1.55 Inter,sans-serif;background:#f8fafc;border:1px solid var(--line2);border-radius:10px;padding:12px;max-height:220px;overflow:auto}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:11px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:top}tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:#f8faff}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line2)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}}
+</style>
+<section id="v-biblio" hidden style="display:grid;gap:16px">
+  <div class="head"><h1>Bibliothèque</h1><button id="bNewStyle">+ Fiche</button></div>
+  <p class="mute" style="margin:0;max-width:72ch">Tout vient d'AV-WF-01 v5.1. Ce qui est marqué « proposé » attend ta validation dans le Journal. <a href="https://drive.google.com/drive/folders/1aauIDXT8j64rjc0Ib83K5NgKcx1C_sKR">Dossier Drive STUDIO OS</a></p>
+  <div class="tabs" id="sk"></div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+<section id="v-journal" hidden style="display:grid;gap:16px">
+  <div class="head"><h1>Journal</h1><button id="bNewJ">+ Entrée</button></div>
+  <p class="mute" style="margin:0;max-width:72ch">C'est ici que le système évolue : chaque défaut, retour client ou idée devient une entrée. Rien ne change dans la bibliothèque tant qu'une entrée n'est pas validée.</p>
+  <div class="tabs" id="jt"></div>
+  <table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Entrée</th><th>Action proposée</th><th>Statut</th></tr></thead><tbody id="jtable"></tbody></table>
+</section>
+
+<section id="v-clients" hidden style="display:grid;gap:16px">
+  <div class="head"><h1>Clients &amp; finances</h1><button id="bNewClient">+ Client</button></div>
+  <div class="kp" id="fk"></div>
+  <table class="stack"><thead><tr><th>Client</th><th>Ville</th><th>Contact</th><th class="r">Projets</th><th class="r">Devis HT</th><th class="r">Encaissé</th></tr></thead><tbody id="ctable"></tbody></table>
+</section>
+</main>
+</div>
+
+<style>
+dialog{border:0;padding:0;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(15,23,42,.3);width:min(640px,95vw)}
+dialog::backdrop{background:rgba(15,23,42,.5)}
+.dbody{padding:24px;display:grid;gap:14px;max-height:88vh;overflow:auto}.dbody h2{font-size:24px}
+.fld{display:grid;gap:5px}.fld label{font-size:13px;color:var(--mute);font-weight:500}
+.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:600}
+</style>
+<style>
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;min-height:58px;padding:0 20px 0 8px;border-radius:999px;background:#0f172a;color:#fff;border:0;box-shadow:0 10px 30px rgba(15,23,42,.35);gap:10px;font-size:15px}
+.fab:hover{background:#1e293b}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2f5bff,#7c3aed);display:grid;place-items:center;overflow:hidden;flex:none;color:#fff;font:700 17px 'Inter Tight',Inter,sans-serif}
+.av img{width:100%;height:100%;object-fit:cover}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);z-index:50;background:#fff;box-shadow:-20px 0 60px rgba(15,23,42,.2);display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh b{font:700 17px 'Inter Tight',Inter,sans-serif;display:block}.dh small{color:var(--mute);font-size:12.5px}
+.dh .x{margin-left:auto;min-height:36px;padding:0 12px}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.t{align-self:flex-start;background:none;color:var(--mute);font-size:12.5px;padding:0 4px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap}.sugg button{min-height:34px;font-size:13px;font-weight:500;border-radius:999px}
+.comp{padding:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
+.comp textarea{min-height:46px;max-height:140px;resize:none}
+.mic{width:46px;min-height:46px;padding:0;border-radius:50%}.mic.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.send{min-height:46px}
+</style>
+<button type="button" class="fab" id="fab" hidden><span class="av" id="fabAv"></span><span id="fabName">Agent</span></button>
+<aside class="drawer" id="drawer" hidden aria-label="Agent">
+  <div class="dh"><span class="av" id="drAv"></span><div><b id="drName">Agent</b><small>Connaît ton studio, agit dans le hub</small></div><button type="button" class="x" id="drSet">Personnaliser</button><button type="button" class="x" id="drClose">Fermer</button></div>
+  <div class="chat" id="chat"></div>
+  <form class="comp" id="comp"><button type="button" class="mic" id="mic" aria-label="Parler" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="q" rows="1" dir="auto" placeholder="Dis-lui quoi faire…"></textarea><button class="pri send" id="send">Envoyer</button></form>
+</aside>
+<dialog id="dlg"><form class="dbody" id="dform"></form></dialog>
+<input type="file" id="fileOne" accept="image/*,application/pdf" hidden>
+<input type="file" id="fileMany" accept="image/*" multiple hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=n=>new Intl.NumberFormat('fr-FR').format(Math.round((n||0)*100)/100);
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const spent=p=>lines(p.spend).reduce((a,l)=>a+(parseFloat(String(l.split('|')[2]||'').replace(',','.'))||0),0);
+const DELIV={walk:'Walkthrough IA',brand:'Brand film',sales:'Vidéo offre',ugc:'UGC présentateur',brres:'Branding résidence (P7)',r2r:'Rendu → réel (images)',p3d:'Plan → 3D (images)',site:'Site résidence'};
+const PRESETS={P1:'P1 Simple Real Estate',P2:'P2 Real Estate',P3:'P3 Brand Film',P4:'P4 Walkthrough',P5:'P5 Sales',P6:'P6 Prestige',P7:'P7 Branding résidence (proposé)',NEW:'Nouveau'};
+const LOOKS={'LOOK-01':'LOOK-01 · Moroccan chiaroscuro','LOOK-02':'LOOK-02 · Bright natural','LOOK-03':'LOOK-03 · Client match'};
+const SKINDS={preset:'Presets',look:'Looks',prompt:'Prompts',ref:'Références',outil:'Outils',regle:'Séquence'};
+const JTYPES={defaut:'Défaut',client:'Retour client',idee:'Idée',outil:'Outil',veille:'Veille'};const JST=['proposé','validé','appliqué','rejeté'];
+const ACTL={plan3d:'Plan → 3D',images:'Images réalistes',videos:'Film',montage:'Montage'};
+const TRIG='trig_01GqofHWpBz84LyWHVQVDTT4';
+const STEPS=[['Brief','Plan, finitions, références'],['Plan → 3D','Rendus 3D aux cotes'],['Images','Réalistes, validées'],['Film','Clips + montage']];
+let db=null,assets=null,mcp=null,P=[],C=[],S=[],SH=[],J=[],RU=[],L={};
+const st={pf:'cours',sk:'preset',jt:'proposé',open:null,tab:null};
+const msg=t=>{$('#msg').textContent=t||'';$('#msg').hidden=!t};
+const cl=id=>C.find(c=>c.id===id);
+const ht=p=>{const a=+p.amount||0;return p.tax==='TTC'?a/1.2:a};
+const shotsOf=id=>SH.filter(x=>x.project===id).sort((a,b)=>(+a.n||0)-(+b.n||0));
+const runOf=id=>RU.filter(r=>r.project===id).sort((a,b)=>(b.created||0)-(a.created||0))[0];
+const busyOf=id=>{const r=runOf(id);return !!r&&['demandé','en cours'].includes(r.status)};
+const stc=v=>{v=String(v||'').toLowerCase();return /adopt|valid|appliqu|verrouill|termin/.test(v)?'ok':/rejet|écart|bloqu|erreur/.test(v)?'bad':/propos|tester|brouillon|cours|demand/.test(v)?'warn':/réserve/.test(v)?'vio':'blue'};
+function steps(p){const sh=shotsOf(p.id),n=sh.length,src=sh.filter(x=>x.src).length,img=sh.filter(x=>x.img).length,ok=sh.filter(x=>x.valid_me&&x.valid_client).length,clip=sh.filter(x=>x.clip).length;
+  const d=[!!(p.plan&&p.finitions),n>0&&src===n&&(p.deliv!=='walk'||!!p.path_ok),n>0&&ok===n,!!p.final];
+  return {d,cur:Math.max(0,d.indexOf(false)===-1?3:d.indexOf(false)),n,src,img,ok,clip,sh}}
+async function W(fn,ok){if(!db){msg('Base indisponible : rien n\'a été enregistré.');return false}try{await fn();if(ok)msg(ok);return true}catch(e){msg('Échec : '+(e&&e.message||e));return false}}
+
+/* ---------- PROJETS ---------- */
+function renderProjects(){
+  $('#pf').innerHTML=[['cours','En cours'],['livres','Livrés'],['tous','Tous']].map(([k,l])=>`<button type="button" data-pf="${k}" aria-pressed="${st.pf===k}">${l}</button>`).join('');
+  const act=P.filter(p=>!p.final),wait=P.reduce((a,p)=>a+shotsOf(p.id).filter(x=>x.img&&!(x.valid_me&&x.valid_client)).length,0),run=RU.filter(r=>['demandé','en cours'].includes(r.status)).length;
+  $('#kp').innerHTML=[[act.length,'projets en cours'],[wait,'images à valider'],[run,'productions en cours'],[J.filter(x=>x.statut==='proposé').length,'propositions au journal']].map(([b,s])=>`<span><b class="num">${b}</b>${s}</span>`).join('');
+  const l=P.filter(p=>st.pf==='tous'||(st.pf==='livres'?!!p.final:!p.final)).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  $('#pgrid').innerHTML=l.map(p=>{const s=steps(p),pic=(s.sh.find(x=>x.img)||s.sh.find(x=>x.src)||{}),im=pic.img||pic.src;
+    return `<button class="pc" data-open="${esc(p.id)}"><div class="ph">${im?`<img alt="" src="${blob(im)}">`:''}${p.test?'<span class="chip warn">Mode test</span>':''}</div>
+    <div class="bd"><div class="mute" style="font-size:13px">${esc(cl(p.client)?.name||'Sans client')} · ${esc(DELIV[p.deliv]||'')}</div><h3>${esc(p.name)}</h3>
+    <div class="bar4">${s.d.map((x,i)=>`<i class="${x?'d':i===s.cur?'c':''}"></i>`).join('')}</div>
+    <div class="ft"><span>${esc(STEPS[s.cur][0])}${busyOf(p.id)?' · production en cours':''}</span><span class="num">${s.n} plans</span></div></div></button>`}).join('')||'<div class="empty">Aucun projet ici. Crée le premier avec « + Nouveau projet ».</div>';
+}
+
+/* ---------- PROJET ---------- */
+function renderProject(){
+  const p=P.find(x=>x.id===st.open);if(!p){location.hash='projets';return}
+  const s=steps(p),tab=st.tab??s.cur,run=runOf(p.id),busy=busyOf(p.id),vert=p.format==='9:16',sp=spent(p),cap=+p.cap||0;
+  const head=`<div><button type="button" class="back" id="pBack">‹ Projets</button>
+    <div class="ptop"><div><h1>${esc(p.name)}</h1><div class="meta"><span class="chip blue">${esc(DELIV[p.deliv]||'')}</span>${p.test?'<span class="chip warn">Mode test</span>':''}<span class="chip">${esc(p.format||'16:9')}</span>${p.client?`<span class="chip">${esc(cl(p.client)?.name||'')}</span>`:''}${p.city?`<span class="chip">${esc(p.city)}</span>`:''}</div></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="capbar"><span>Crédits : <b class="num" style="color:var(--ink)">${fmt(sp)}</b> / ${cap?fmt(cap):'plafond à définir'}</span><div><i style="width:${cap?Math.min(100,sp/cap*100):0}%;${cap&&sp>=.8*cap?'background:var(--warn)':''}"></i></div></div><button type="button" id="pEdit">Modifier</button></div></div></div>`;
+  const stepper=`<div class="stepper" role="tablist">${STEPS.map(([t,d],i)=>`<button class="st ${s.d[i]?'done':''}" role="tab" aria-selected="${i===tab}" data-tab="${i}"><b>${s.d[i]?'✓':i+1}</b><span>${t}</span><small>${[p.plan?(p.finitions?'complet':'finitions à écrire'):'plan à ajouter',s.n?(p.deliv==='walk'&&s.src===s.n&&!p.path_ok?'trajet à valider':s.src+'/'+s.n+' rendus'):d,s.n?s.ok+'/'+s.n+' validées':d,p.final?'livré':s.clip+'/'+s.n+' clips'][i]}</small></button>`).join('')}</div>`;
+  const runbox=run?`<div class="run ${run.status==='terminé'?'ok':['bloqué','erreur'].includes(run.status)?'bad':''}"><b>${esc(ACTL[run.action]||run.action)} · ${esc(run.status||'')}</b>${run.raison?`<span>${esc(run.raison)}</span>`:''}${(Array.isArray(run.log)?run.log.slice(-4):[]).map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:'';
+  const ci=p.test?1:1.5,cc=p.test?12.5:18.75,walk=p.deliv==='walk',todo=s.sh.filter(x=>!x.img),cImg=(todo.length?todo:s.sh).length*ci,cFilm=(walk?Math.max(0,s.n-1):s.n)*cc;
+  const shotCard=(x,mode)=>{const media=mode==='film'&&x.clip?`<video muted loop playsinline preload="metadata" src="${blob(x.clip)}" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`:mode!=='src'&&x.img?`<img alt="" src="${blob(x.img)}">`:x.src?`<img alt="" src="${blob(x.src)}">`:'Pas encore de rendu';
+    const lab=mode==='film'?(x.clip?'<span class="chip ok">clip</span>':''):mode==='img'?(x.img?(x.valid_me&&x.valid_client?'<span class="chip ok">validée</span>':'<span class="chip warn">à valider</span>'):'<span class="chip">rendu 3D</span>'):'';
+    return `<div class="shot ${mode==='img'&&x.valid_me&&x.valid_client?'ok':''}" data-shot="${esc(x.id)}"><div class="th ${vert?'v':''}"><span class="n">${esc(x.n)}</span>${lab}${media}</div><div class="f">
+    ${mode==='src'&&walk&&x.move?`<div class="move"><b>Mouvement ${esc(x.n)} → ${esc(x.n+1)}</b><span dir="auto">${esc(x.move)}</span>${x.move_preview?`<video controls muted playsinline preload="metadata" src="${blob(x.move_preview)}"></video>`:''}</div>`:''}${mode==='src'?`<textarea rows="2" data-f="scene" placeholder="Pièce et direction (ex. Salon, vers la baie)" dir="auto">${esc(x.scene||'')}</textarea><textarea rows="1" data-f="action" placeholder="Mouvement (ex. push-in lent)" dir="auto">${esc(x.action||'')}</textarea>
+      <label class="ck" style="font-weight:500;font-size:13px"><input type="checkbox" data-v="chain" ${x.chain?'checked':''}> Raccord continu avec le plan suivant</label>
+      <div class="tools">${assets?`<button type="button" data-up="${esc(x.id)}">${x.src?'Changer le rendu':'Ajouter un rendu'}</button>`:''}<button type="button" class="danger" data-del="${esc(x.id)}">Supprimer</button></div>`
+    :mode==='img'?`<div style="font-size:13.5px;font-weight:600" dir="auto">${esc(x.scene||'Plan '+x.n)}</div>${x.note?`<small style="color:var(--warn)">${esc(x.note)}</small>`:''}
+      <div class="vrow"><button type="button" class="vbtn" data-v2="valid_me" aria-pressed="${!!x.valid_me}" ${x.img?'':'disabled'}>${x.valid_me?'✓ ':''}Moi</button><button type="button" class="vbtn" data-v2="valid_client" aria-pressed="${!!x.valid_client}" ${x.img?'':'disabled'}>${x.valid_client?'✓ ':''}Client</button><button type="button" class="vbtn" data-redo="${esc(x.id)}" ${!x.img||busy?'disabled':''}>Refaire</button></div>`
+    :`<div style="font-size:13.5px;font-weight:600" dir="auto">${esc(x.scene||'Plan '+x.n)}</div>${walk&&mode==='film'?`<small class="mute">${x.n<s.n?'Clip '+x.n+' : image '+x.n+' → image '+(x.n+1):'Image d\'arrivée du dernier clip'}</small>`:''}`}</div></div>`};
+  const refs=Array.isArray(p.refs)?p.refs:[];
+  const tabs=[
+`<div class="card action"><div><h2>Ce que le système doit savoir</h2><p>Le plan 2D, les finitions écrites et tes images de référence. Les références guident les matériaux à chaque étape : rendus 3D et images réalistes.</p></div><button type="button" class="pri big" data-tab="1" ${s.d[0]?'':'disabled'}>Continuer · Plan → 3D</button></div>
+<div class="two"><div class="card box"><h3>Plan 2D ${p.plan?'<span class="chip ok">ajouté</span>':'<span class="chip warn">requis</span>'}</h3>
+  ${p.plan?`<a href="${blob(p.plan)}" target="_blank" rel="noopener"><img class="planimg" alt="Plan 2D" src="${blob(p.plan)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Plan PDF ajouté — ouvrir'}))"></a>`:''}
+  ${assets?`<div class="drop" data-pick="plan" role="button" tabindex="0"><b>${p.plan?'Remplacer le plan':'Ajouter le plan 2D'}</b><span style="font-size:13px">Image ou PDF, cotes lisibles</span></div>`:'<p class="mute">Ouvre le hub sur claude.ai pour ajouter des fichiers.</p>'}</div>
+ <div class="card box"><h3>Finitions ${p.finitions?'<span class="chip ok">écrites</span>':'<span class="chip warn">requises</span>'}</h3>
+  <textarea id="fin" rows="7" dir="auto" placeholder="Sol : marbre blanc mat&#10;Murs : blanc cassé&#10;Cuisine : façades noyer, plan de travail quartz blanc&#10;Salle de bain : zellige vert, robinetterie laiton">${esc(p.finitions||'')}</textarea>
+  <div class="acts"><button type="button" class="pri" id="finSave">Enregistrer les finitions</button></div></div></div>
+<div class="card box"><h3>Références de finitions <span class="mute" style="font-size:13px;font-family:Inter;font-weight:500">${refs.length}/8 · une étiquette par image (ex. Sol, Cuisine, Façade)</span></h3>
+  <div class="refs">${refs.map((r,i)=>`<div class="ref"><div class="im"><img alt="" src="${blob(r.id)}"><button type="button" class="x danger" data-rdel="${i}" aria-label="Retirer">×</button></div><input data-rlab="${i}" value="${esc(r.label||'')}" placeholder="Étiquette" dir="auto"></div>`).join('')}
+  ${assets&&refs.length<8?'<button type="button" class="addref" data-pick="refs">+ Ajouter</button>':''}</div></div>
+<details class="av card box"><summary>Fiche AV-WF-01 (objectif, audience, preset, look, faits)</summary><div style="display:grid;gap:8px;margin-top:10px;font-size:14px">
+  <div><b>Objectif :</b> ${esc(p.q2||'—')} · <b>Audience :</b> ${esc(p.q4||'—')}</div><div><b>Preset :</b> ${esc(PRESETS[p.preset]||'—')} · <b>Look :</b> ${esc(LOOKS[p.look]||'—')}</div>
+  <div><b>Faits :</b></div><pre style="margin:0;white-space:pre-wrap;font:13px/1.5 Inter" dir="auto">${esc(p.facts||'—')}</pre>${p.sheet?`<div><b>Fiche de lecture du plan :</b></div><pre style="margin:0;white-space:pre-wrap;font:13px/1.5 Inter" dir="auto">${esc(p.sheet)}</pre>`:''}</div></details>`,
+`<div class="card action"><div><h2>Plan 2D → modèle 3D → rendus</h2><p>Deux agents lisent le plan séparément, le modèle est construit aux cotes, un troisième agent le vérifie contre le plan, puis ${walk?'un parcours caméra continu est tracé à travers l\'appartement (une image tous les 2 à 3 m, 45° de rotation max) : chaque paire d\'images voisines devient un clip':'une vue est rendue par pièce'}. Gratuit.</p></div><button type="button" class="pri big" id="aPlan" ${!s.d[0]||busy?'disabled':''}>${s.n?'Relancer Plan → 3D':'Lancer Plan → 3D'}</button></div>
+${runbox}
+${walk&&(p.path_img||s.n)?`<div class="card box"><h3>Trajet caméra ${p.path_ok?'<span class="chip ok">validé</span>':'<span class="chip warn">à valider</span>'}</h3><p class="mute" style="margin:0;font-size:14px">Le mouvement vient du modèle 3D construit aux cotes du plan : chaque déplacement est calculé, rendu en 3D, et c'est ce mouvement exact que l'IA reproduit. Regarde le trajet et les aperçus 3D avant de dépenser un crédit.</p>${p.path_img?`<img class="planimg" alt="Trajet caméra sur le plan" src="${blob(p.path_img)}">`:''}<div class="acts"><button type="button" class="${p.path_ok?'':'pri'}" id="pathOk" ${!s.n||s.src<s.n?'disabled':''}>${p.path_ok?'Annuler la validation du trajet':'Valider le trajet'}</button></div></div>`:''}
+<div class="shots">${s.sh.map(x=>shotCard(x,'src')).join('')}<button type="button" class="drop" id="addShot" style="min-height:200px">+ Ajouter un plan manuellement</button></div>
+${s.n&&s.d[1]?'<div class="acts"><button type="button" class="pri big" data-tab="2">Continuer · Images réalistes</button></div>':''}`,
+`<div class="card action"><div><h2>Images réalistes</h2><p>${p.test?'Test : Seedream 5.5 en 1K.':'Seedream 5.5 en 2K.'} ${walk?'Walkthrough : les images sont des points de passage de la caméra ; chaque image est la fin d\'un clip et le début du suivant, donc elles doivent se raccorder entre elles. ':''}Chaque image part de son rendu 3D et de tes références. Un agent séparé vérifie murs, ouvertures et finitions. Valide chaque image (toi puis le client).</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="allClient" ${!s.img?'disabled':''}>Le client a tout validé</button><button type="button" class="pri big" id="aImg" ${!s.n||busy?'disabled':''}>Générer les images · ≈ ${fmt(cImg)} cr</button></div></div>
+${runbox}
+${s.n?`<div class="shots">${s.sh.map(x=>shotCard(x,'img')).join('')}</div>`:'<div class="empty">Pas encore de plans : passe par l\'étape Plan → 3D.</div>'}
+${s.d[2]?'<div class="acts"><button type="button" class="pri big" data-tab="3">Continuer · Film</button></div>':''}`,
+`<div class="card action"><div><h2>Film et montage</h2><p>${walk?`Walkthrough : ${Math.max(0,s.n-1)} clips pour ${s.n} images. Chaque clip reprend le mouvement 3D validé entre l'image n et l'image n+1 et le rend réaliste à partir de ces deux images. `:''}${p.test?'Test : Kling 4.0 en 720p.':'Kling 4.0 en 1080p.'} Un agent vérifie chaque clip, puis le montage FFmpeg est fait dans le cloud avec cartes de pièce.</p></div><button type="button" class="pri big" id="aFilm" ${!s.d[2]||busy?'disabled':''}>Générer le film + montage · ≈ ${fmt(cFilm)} cr</button></div>
+${runbox}
+${p.final?`<div class="card box final"><h3>Vidéo finale <span class="chip ok">${esc(p.final_name||'v01')}</span></h3><video controls preload="metadata" src="${blob(p.final)}"></video></div>`:''}
+${s.n?`<div class="shots">${s.sh.map(x=>shotCard(x,'film')).join('')}</div>`:''}
+${!s.d[2]?'<div class="empty">Le film se débloque quand toutes les images sont validées par toi et le client.</div>':''}`];
+  $('#pv').innerHTML=head+stepper+`<div class="panel">${tabs[tab]}</div>`+(mcp?'':'<p class="mute" style="font-size:13px;margin:0">Les boutons de production demandent l\'accès au connecteur Claude Code Remote : ouvre le hub sur claude.ai et accepte la demande.</p>');
+  bindProject(p,s);
+}
+let pick=null;
+function bindProject(p,s){
+  const pv=$('#pv'),on=(id,f)=>{const e=pv.querySelector('#'+id);if(e)e.onclick=f};
+  on('pBack',()=>{location.hash='projets'});on('pEdit',()=>editProject(p.id));
+  on('finSave',()=>W(()=>db.doc('projects/'+p.id).update({finitions:$('#fin').value,updated:Date.now()}),'Finitions enregistrées.'));
+  on('pathOk',()=>W(()=>db.doc('projects/'+p.id).update({path_ok:!p.path_ok,updated:Date.now()}),p.path_ok?'Validation du trajet annulée.':'Trajet validé.'));
+  on('aPlan',()=>launch(p,'plan3d',[],null,true));on('aImg',()=>launch(p,'images',[]));
+  on('aFilm',()=>launch(p,'videos',[],'Après l\'action videos, enchaîne directement l\'action montage dans cette même session : crée runs/<run_id>_m avec action montage et traite-la.'));
+  on('allClient',()=>W(()=>Promise.all(s.sh.filter(x=>x.img).map(x=>db.doc('shots/'+x.id).update({valid_client:true,updated:Date.now()}))),'Validation client enregistrée.'));
+  on('addShot',()=>{const n=s.sh.reduce((a,x)=>Math.max(a,+x.n||0),0)+1;W(()=>db.doc('shots/'+uid()).set({project:p.id,n,scene:'',action:'push-in lent',valid_me:false,valid_client:false,chain:false,updated:Date.now()}))});
+}
+$('#pv').addEventListener('click',e=>{
+  const p=P.find(x=>x.id===st.open);if(!p)return;
+  const t=e.target.closest('[data-tab]');if(t&&!t.disabled){st.tab=+t.dataset.tab;renderProject();scrollTo({top:0});return}
+  const pk=e.target.closest('[data-pick]');if(pk){pick={kind:pk.dataset.pick,p};(pk.dataset.pick==='refs'?$('#fileMany'):$('#fileOne')).value='';(pk.dataset.pick==='refs'?$('#fileMany'):$('#fileOne')).click();return}
+  const up=e.target.closest('[data-up]');if(up){pick={kind:'shot',id:up.dataset.up,p};$('#fileOne').value='';$('#fileOne').click();return}
+  const rd=e.target.closest('[data-rdel]');if(rd){const r=(p.refs||[]).slice();r.splice(+rd.dataset.rdel,1);W(()=>db.doc('projects/'+p.id).update({refs:r,updated:Date.now()}));return}
+  const v2=e.target.closest('[data-v2]');if(v2){const c=v2.closest('[data-shot]');W(()=>db.doc('shots/'+c.dataset.shot).update({[v2.dataset.v2]:v2.getAttribute('aria-pressed')!=='true',updated:Date.now()}));return}
+  const re=e.target.closest('[data-redo]');if(re){launch(p,'images',[re.dataset.redo]);return}
+  const dl=e.target.closest('[data-del]');if(dl){if(dl.dataset.sure)W(()=>db.doc('shots/'+dl.dataset.del).delete());else{dl.dataset.sure=1;dl.textContent='Confirmer'}}
+});
+$('#pv').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.drop[data-pick]')){e.preventDefault();e.target.click()}});
+$('#pv').addEventListener('change',e=>{
+  const p=P.find(x=>x.id===st.open);if(!p)return;
+  const rl=e.target.dataset.rlab;if(rl!==undefined){const r=(p.refs||[]).slice();if(r[+rl]){r[+rl]=Object.assign({},r[+rl],{label:e.target.value.trim()});W(()=>db.doc('projects/'+p.id).update({refs:r,updated:Date.now()}))}return}
+  const v=e.target.dataset.v,c=e.target.closest('[data-shot]');if(v&&c){W(()=>db.doc('shots/'+c.dataset.shot).update({[v]:e.target.checked,updated:Date.now()}));return}
+  const f=e.target.dataset.f;if(f&&c)W(()=>db.doc('shots/'+c.dataset.shot).update({[f]:e.target.value,updated:Date.now()}));
+});
+async function upl(f){if(f.size>32*1024*1024)throw new Error(f.name+' dépasse 32 Mo');return (await assets.upload(f)).id}
+$('#fileOne').onchange=async e=>{const f=e.target.files[0];if(!f||!assets||!pick)return;if(pick.kind==='logo'&&!f.type.startsWith('image/')){msg('Choisis une image.');return}msg('Envoi…');
+  try{const id=await upl(f);if(pick.kind==='logo'){AG.logo=id;const pv=$('#alPrev');if(pv)pv.innerHTML=`<img alt="" src="${blob(id)}">`;msg('Logo prêt : clique Enregistrer.');return}if(pick.kind==='plan')await W(()=>db.doc('projects/'+pick.p.id).update({plan:id,updated:Date.now()}),'Plan ajouté.');else await W(()=>db.doc('shots/'+pick.id).update({src:id,updated:Date.now()}),'Rendu ajouté.')}catch(err){msg('Envoi impossible : '+(err&&err.message||err))}};
+$('#fileMany').onchange=async e=>{const fs=[...e.target.files];if(!fs.length||!assets||!pick)return;const p=pick.p,r=(p.refs||[]).slice();msg('Envoi de '+fs.length+' image(s)…');
+  try{for(const f of fs){if(r.length>=8)break;r.push({id:await upl(f),label:f.name.replace(/\.[^.]+$/,'').slice(0,40)})}await W(()=>db.doc('projects/'+p.id).update({refs:r,updated:Date.now()}),'Références ajoutées. Mets une étiquette sur chacune.')}catch(err){msg('Envoi impossible : '+(err&&err.message||err))}};
+async function launch(p,action,ids,extra,free){
+  if(!mcp){msg('Production indisponible ici : ouvre le hub sur claude.ai et autorise le connecteur Claude Code Remote.');return}
+  if(!free&&!p.cap){msg('Définis d\'abord un plafond de crédits (Modifier). Rien n\'est lancé sans plafond.');return}
+  const rid='r'+uid();if(!await W(()=>db.doc('runs/'+rid).set({project:p.id,action,shots:ids,status:'demandé',created:Date.now(),log:[]})))return;
+  try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIG,text:'RUN '+rid+(extra?'\n'+extra.replace('<run_id>',rid):'')});msg('Lancé : '+ACTL[action]+'. Notification à la fin.')}
+  catch(e){msg('Lancement impossible : '+(e&&(e.message||e.code)||e));W(()=>db.doc('runs/'+rid).update({status:'erreur',raison:'Le lancement a échoué depuis la page.'}))}
+}
+
+/* ---------- BIBLIO / JOURNAL / CLIENTS ---------- */
+function renderBiblio(){
+  $('#sk').innerHTML=Object.entries(SKINDS).map(([k,l])=>`<button type="button" data-sk="${k}" aria-pressed="${st.sk===k}">${esc(l)} <span class="num" style="opacity:.6">${S.filter(s=>s.kind===k).length}</span></button>`).join('');
+  $('#sgrid').innerHTML=S.filter(s=>s.kind===st.sk).sort((a,b)=>(+a.order||0)-(+b.order||0)).map(s=>`<article class="card sc"><div style="display:flex;gap:6px;flex-wrap:wrap">${s.status?`<span class="chip ${stc(s.status)}">${esc(s.status)}</span>`:''}</div><h3>${esc(s.title)}</h3>${s.body?`<pre dir="auto">${esc(s.body)}</pre>`:''}<div class="acts">${s.link&&/^https:\/\//.test(s.link)?`<a href="${esc(s.link)}" style="align-self:center;margin-right:auto;font-weight:500">Source</a>`:''}<button type="button" data-es="${esc(s.id)}">Modifier</button></div></article>`).join('')||'<div class="empty">Rien dans cette catégorie.</div>';
+}
+function renderJournal(){
+  $('#jt').innerHTML=JST.concat(['tous']).map(k=>`<button type="button" data-jt="${k}" aria-pressed="${st.jt===k}">${esc(k)} <span class="num" style="opacity:.6">${k==='tous'?J.length:J.filter(x=>x.statut===k).length}</span></button>`).join('');
+  $('#jtable').innerHTML=J.filter(x=>st.jt==='tous'||x.statut===st.jt).sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<tr data-j="${esc(x.id)}"><td data-l="Date" class="num">${esc(x.date||'')}</td><td data-l="Type">${esc(JTYPES[x.type]||x.type||'')}</td><td data-l="Entrée" dir="auto">${esc(x.texte||'')}</td><td data-l="Action" dir="auto">${esc(x.action||'')}</td><td data-l="Statut"><span class="chip ${stc(x.statut)}">${esc(x.statut||'')}</span></td></tr>`).join('')||'<tr><td colspan="5" class="mute">Rien ici.</td></tr>';
+}
+function renderClients(){
+  const tot=P.reduce((a,p)=>a+ht(p),0),enc=P.reduce((a,p)=>a+(+p.paid||0),0);
+  $('#fk').innerHTML=[[fmt(tot)+' DH','devis HT'],[fmt(enc)+' DH','encaissé'],[fmt(Math.max(0,tot-enc))+' DH','reste à encaisser']].map(([b,s])=>`<span><b class="num">${b}</b>${s}</span>`).join('');
+  $('#ctable').innerHTML=C.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'fr')).map(c=>{const ps=P.filter(p=>p.client===c.id);return `<tr data-client="${esc(c.id)}"><td data-l="Client"><b style="font-weight:600">${esc(c.name)}</b></td><td data-l="Ville">${esc(c.city||'')}</td><td data-l="Contact">${esc(c.contact||'')} ${esc(c.phone||'')}</td><td data-l="Projets" class="r">${ps.length}</td><td data-l="Devis" class="r">${fmt(ps.reduce((a,p)=>a+ht(p),0))}</td><td data-l="Encaissé" class="r">${fmt(ps.reduce((a,p)=>a+(+p.paid||0),0))}</td></tr>`}).join('')||'<tr><td colspan="6" class="mute">Aucun client.</td></tr>';
+}
+
+
+/* ---------- AGENT ---------- */
+let sample=null,dict=null,AG={name:'',logo:''},turns=[],agBusy=false,agCtl=null;
+const agName=()=>AG.name||'Mon agent';
+function paintAgent(){const ini=esc((agName()[0]||'A').toUpperCase());const av=AG.logo?`<img alt="" src="${blob(AG.logo)}">`:ini;
+  $('#fabAv').innerHTML=av;$('#drAv').innerHTML=av;$('#fabName').textContent=agName();$('#drName').textContent=agName();$('#fab').hidden=!sample||!$('#drawer').hidden}
+function bubble(role,text){const b=document.createElement('div');b.className='bub '+role;b.dir='auto';b.textContent=text;$('#chat').append(b);$('#chat').scrollTop=1e9;return b}
+function hello(){$('#chat').innerHTML='';bubble('a','Salam Abderafie, ana '+agName()+'. Goul liya chno ndir : ncréer projet, nchouf fin wsel chi projet, nlanci les images ola l-film, ola nvalidi les images.');
+  const sg=document.createElement('div');sg.className='sugg';['Fin wselt f les projets ?','Créer un projet test','Chno khassni ndir lyouma ?'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{$('#q').value=t;ask()};sg.append(b)});$('#chat').append(sg)}
+function snapshot(){return P.map(p=>{const s=steps(p),r=runOf(p.id);return {id:p.id,nom:p.name,client:cl(p.client)?.name||'',livrable:DELIV[p.deliv]||p.deliv,format:p.format,test:!!p.test,plafond:+p.cap||0,depense:spent(p),etape:STEPS[s.cur][0],plan:!!p.plan,finitions:!!p.finitions,refs:(p.refs||[]).length,plans:s.n,rendus:s.src,images:s.img,validees:s.ok,clips:s.clip,video_finale:!!p.final,trajet_valide:!!p.path_ok,production:r?{action:r.action,statut:r.status,raison:r.raison||''}:null}})}
+const RULES=()=>`Tu es « ${agName()} », l'agent personnel d'Abderafie Hatimi dans son hub de production « Studio OS » (studio vidéo IA immobilier : HA REAL ESTATE AGENCY, NEXT SPARK). Tu parles comme un associé qui connaît tout le studio, et tu AGIS avec les outils de la page.
+LANGUE : réponds en darija marocaine écrite en lettres latines, comme il t'écrit, phrases courtes, professionnelles. Les termes techniques (Plan → 3D, plafond, Mode test, crédits) restent en français. Pas d'emoji, pas de remplissage.
+LE SYSTÈME : chaque projet suit 4 étapes : 1 Brief (plan 2D + finitions écrites + images de référence), 2 Plan → 3D (gratuit : lecture du plan par deux agents, modèle Blender aux cotes, vérification, un rendu par pièce), 3 Images réalistes (Seedream 5.5 ; puis validation « Moi » et « Client » sur chaque image), 4 Film (clips Kling 4.0 + montage FFmpeg). Walkthrough : N images = N-1 clips ; le mouvement de chaque clip vient du trajet caméra 3D calculé sur le plan (aperçu 3D par segment) que Abderafie valide à l'étape 2 avant toute dépense ; le clip reproduit ce mouvement exact et part de l'image n pour arriver sur l'image n+1. Mode test = Seedream 1K (1 cr/image) et Kling 4.0 720p (12,5 cr/clip) ; sinon 1,5 cr/image et 18,75 cr/clip. Une étape ne s'ouvre que quand la précédente est finie. Règle de dépense (AV-WF-01 §4.3) : rien sans plafond, rien au-delà du plafond. Le workflow complet est AV-WF-01 v5.1.
+RÈGLES D'ACTION : lis l'état avec les outils avant de répondre sur un projet. Pour une génération payante (images, film), donne le coût estimé et lance seulement si son message le demande clairement ; « dir » / « lanci » / « générer » suffit. Ne valide jamais une image « Client » s'il ne dit pas que le client a validé. N'invente jamais un projet, une cote, un prix. Si une action échoue, dis pourquoi en une phrase et ce qu'il doit faire. Après une action, confirme en une ligne ce qui est fait.
+ÉTAT DU STUDIO (maintenant) : ${JSON.stringify({date:new Date().toLocaleDateString('fr-FR'),projets:snapshot(),clients:C.map(c=>({id:c.id,nom:c.name})),propositions_journal:J.filter(x=>x.statut==='proposé').length})}`;
+const pById=id=>P.find(x=>x.id===String(id))||P.find(x=>x.name.toLowerCase()===String(id).toLowerCase());
+const TOOLS=[
+ {name:'voir_projet',description:'Détail d\'un projet : finitions, références, et chaque plan (scène, rendu, image, validations, clip, note), plus le journal de la dernière production. Argument id (ou nom exact).',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
+  execute:({id})=>{const p=pById(id);if(!p)throw new Error('Projet introuvable');const r=runOf(p.id);return {nom:p.name,finitions:p.finitions||'',refs:(p.refs||[]).map(x=>x.label),faits:p.facts||'',plans:shotsOf(p.id).map(x=>({id:x.id,n:x.n,scene:x.scene,rendu:!!x.src,image:!!x.img,moi:!!x.valid_me,client:!!x.valid_client,clip:!!x.clip,note:x.note||''})),production:r?{action:r.action,statut:r.status,raison:r.raison,log:(r.log||[]).slice(-6)}:null}}},
+ {name:'creer_projet',description:'Crée un projet. Retourne son id. Par défaut : Walkthrough IA, 16:9, Mode test, plafond 60.',inputSchema:{type:'object',properties:{nom:{type:'string'},livrable:{type:'string',enum:Object.keys(DELIV)},format:{type:'string',enum:['16:9','9:16']},test:{type:'boolean'},plafond:{type:'number'},finitions:{type:'string'},ville:{type:'string'}},required:['nom']},
+  execute:async a=>{const id=uid();const d={name:String(a.nom),deliv:DELIV[a.livrable]?a.livrable:'walk',format:a.format==='9:16'?'9:16':'16:9',test:a.test!==false,cap:+a.plafond||60,finitions:String(a.finitions||''),city:String(a.ville||''),preset:'P4',look:'LOOK-02',stage:0,refs:[],updated:Date.now()};
+   if(!await W(()=>db.doc('projects/'+id).set(d)))throw new Error('Écriture refusée');return {id,ok:true}}},
+ {name:'modifier_projet',description:'Modifie un projet : finitions, plafond, test (Mode test), format, notes, faits.',inputSchema:{type:'object',properties:{id:{type:'string'},finitions:{type:'string'},plafond:{type:'number'},test:{type:'boolean'},format:{type:'string',enum:['16:9','9:16']},notes:{type:'string'},faits:{type:'string'}},required:['id']},
+  execute:async a=>{const p=pById(a.id);if(!p)throw new Error('Projet introuvable');const u={updated:Date.now()};if(a.finitions!=null)u.finitions=String(a.finitions);if(a.plafond!=null)u.cap=+a.plafond;if(a.test!=null)u.test=!!a.test;if(a.format)u.format=a.format;if(a.notes!=null)u.notes=String(a.notes);if(a.faits!=null)u.facts=String(a.faits);
+   if(!await W(()=>db.doc('projects/'+p.id).update(u)))throw new Error('Écriture refusée');return {ok:true}}},
+ {name:'lancer_production',description:'Lance une production dans le cloud pour un projet : plan3d (gratuit), images (payant), film (payant : clips puis montage). Vérifie toi-même que l\'étape précédente est finie.',inputSchema:{type:'object',properties:{id:{type:'string'},action:{type:'string',enum:['plan3d','images','film']}},required:['id','action']},
+  execute:async({id,action})=>{const p=pById(id);if(!p)throw new Error('Projet introuvable');if(busyOf(p.id))throw new Error('Une production tourne déjà sur ce projet');const s=steps(p);
+   if(action==='plan3d'){if(!s.d[0])throw new Error('Il manque le plan 2D ou les finitions');await launch(p,'plan3d',[],null,true)}
+   else if(action==='images'){if(!s.n)throw new Error('Pas encore de plans : lance plan3d d\'abord');await launch(p,'images',[])}
+   else{if(!s.d[2])throw new Error('Toutes les images doivent être validées (Moi + Client)');await launch(p,'videos',[],'Après l\'action videos, enchaîne directement l\'action montage dans cette même session : crée runs/<run_id>_m avec action montage et traite-la.')}
+   return {lance:true,message:$('#msg').textContent}}},
+ {name:'valider',description:'Coche ou décoche la validation « moi » ou « client » d\'un plan, ou de tous les plans ayant une image (tous=true).',inputSchema:{type:'object',properties:{projet:{type:'string'},plan_id:{type:'string'},qui:{type:'string',enum:['moi','client']},valeur:{type:'boolean'},tous:{type:'boolean'}},required:['projet','qui']},
+  execute:async a=>{const p=pById(a.projet);if(!p)throw new Error('Projet introuvable');const f=a.qui==='client'?'valid_client':'valid_me',v=a.valeur!==false;const list=a.tous?shotsOf(p.id).filter(x=>x.img):shotsOf(p.id).filter(x=>x.id===a.plan_id||String(x.n)===String(a.plan_id));if(!list.length)throw new Error('Aucun plan concerné');
+   if(!await W(()=>Promise.all(list.map(x=>db.doc('shots/'+x.id).update({[f]:v,updated:Date.now()})))))throw new Error('Écriture refusée');return {ok:true,plans:list.length}}},
+ {name:'ouvrir',description:'Ouvre une vue du hub à l\'écran : un projet (id) et une étape 1-4, ou la liste des projets.',inputSchema:{type:'object',properties:{id:{type:'string'},etape:{type:'number'}}},
+  execute:({id,etape})=>{const p=id&&pById(id);if(p){st.open=p.id;st.tab=etape?Math.max(0,Math.min(3,etape-1)):null;location.hash='projet'}else location.hash='projets';route();return {ok:true}}},
+ {name:'noter_journal',description:'Ajoute une entrée au Journal (défaut, retour client, idée) avec statut proposé.',inputSchema:{type:'object',properties:{type:{type:'string',enum:Object.keys(JTYPES)},texte:{type:'string'},action:{type:'string'}},required:['texte']},
+  execute:async a=>{if(!await W(()=>db.doc('journal/'+uid()).set({date:new Date().toLocaleDateString('sv-SE'),type:JTYPES[a.type]?a.type:'idee',statut:'proposé',source:agName(),texte:String(a.texte),action:String(a.action||''),updated:Date.now()})))throw new Error('Écriture refusée');return {ok:true}}}
+];
+async function ask(){
+  const t=$('#q').value.trim();if(!t||agBusy||!sample)return;if(dict&&dict.active())dict.stop().catch(()=>{});
+  $('#q').value='';bubble('u',t);turns.push({role:'user',content:t});agBusy=true;$('#send').disabled=true;
+  const out=bubble('a','…');agCtl=new AbortController();
+  const tools=TOOLS.map(x=>Object.assign({},x,{execute:async(i,c)=>{bubble('t','→ '+x.name.replace('_',' '));return x.execute(i||{},c)}}));
+  try{const {text}=await sample([{role:'user',content:RULES()},...turns.slice(-16)],{cache:false,signal:agCtl.signal,tools,onText:({text})=>{out.textContent=text;$('#chat').scrollTop=1e9}});
+    out.textContent=text;$('#chat').append(out);$('#chat').scrollTop=1e9;turns.push({role:'assistant',content:text})}
+  catch(e){out.textContent=e.text||'';const m={not_granted:'Autorise Claude pour ce hub (la demande s\'affiche au premier message).',rate_limited:'Trop de demandes : réessaie dans un moment.',tools_unavailable:'Cette vue ne peut pas exécuter d\'actions : ouvre le hub sur claude.ai.',cancelled:''}[e.code];if(m!=='')bubble('t',m||'Erreur : '+(e.message||e.code));turns.pop()}
+  finally{agBusy=false;$('#send').disabled=false}
+}
+$('#comp').addEventListener('submit',e=>{e.preventDefault();ask()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+$('#fab').onclick=()=>{$('#drawer').hidden=false;$('#fab').hidden=true;if(!$('#chat').children.length)hello();setTimeout(()=>$('#q').focus(),50)};
+$('#drClose').onclick=()=>{$('#drawer').hidden=true;paintAgent()};
+$('#mic').onclick=()=>{if(!dict)return;if(dict.active()){dict.stop().catch(()=>{});return}dict.start().catch(e=>{if(e.code==='not_granted'||e.code==='unavailable')$('#mic').hidden=true;bubble('t',e.code==='not_granted'?'Micro refusé : utilise le micro du clavier de ton téléphone.':'Micro indisponible ici.')})};
+$('#drSet').onclick=()=>{form(`<h2>Personnaliser l'agent</h2><div class="fld"><label for="an">Nom de l'agent</label><input id="an" value="${esc(AG.name)}" placeholder="Ex. le nom que tu veux" required></div>
+  <div class="fld"><label>Logo</label><div style="display:flex;gap:12px;align-items:center"><span class="av" style="width:56px;height:56px" id="alPrev">${AG.logo?`<img alt="" src="${blob(AG.logo)}">`:esc((agName()[0]||'A').toUpperCase())}</span>${assets?'<button type="button" id="alUp">Choisir une image</button>':''}</div></div>
+  <div class="acts"><button value="cancel">Annuler</button><button class="pri" value="ok">Enregistrer</button></div>`,()=>{const name=$('#an').value.trim();if(!name)return false;W(()=>db.doc('settings/agent').set({name,logo:AG.logo||'',updated:Date.now()}),'Agent enregistré.')});
+  const b=$('#alUp');if(b)b.onclick=()=>{pick={kind:'logo'};$('#fileOne').value='';$('#fileOne').click()}};
+
+/* ---------- FORMULAIRES ---------- */
+const dlg=$('#dlg'),df=$('#dform');let onOk=null;
+function form(html,ok){df.innerHTML=html;onOk=ok;dlg.showModal()}
+df.addEventListener('submit',e=>{const b=e.submitter;if(b&&b.value==='cancel')return;e.preventDefault();if(onOk&&onOk()!==false)dlg.close()});
+const opt=(v,cur,l)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l??v)}</option>`;
+const foot=(id,del)=>`<div class="acts">${id?`<button type="button" class="danger" id="${del}">Supprimer</button>`:''}<button value="cancel">Annuler</button><button class="pri" value="ok">Enregistrer</button></div>`;
+function sure(id,fn){const b=$('#'+id);if(b)b.onclick=()=>{if(b.dataset.sure){fn();dlg.close()}else{b.dataset.sure=1;b.textContent='Confirmer la suppression'}}}
+function editProject(id){
+  const p=id?P.find(x=>x.id===id):{deliv:'walk',preset:'P4',look:'LOOK-02',format:'16:9',test:true,cap:60,tax:'HT'};
+  form(`<h2>${id?'Modifier le projet':'Nouveau projet'}</h2>
+  <div class="fld"><label for="f1">Nom du projet</label><input id="f1" value="${esc(p.name)}" required></div>
+  <div class="r2"><div class="fld"><label for="f2">Client</label><select id="f2">${opt('',p.client||'','—')}${C.map(c=>opt(c.id,p.client||'',c.name)).join('')}</select></div><div class="fld"><label for="f3">Livrable</label><select id="f3">${Object.entries(DELIV).map(([k,v])=>opt(k,p.deliv,v)).join('')}</select></div></div>
+  <div class="r2"><div class="fld"><label for="f4">Format</label><select id="f4">${['16:9','9:16'].map(v=>opt(v,p.format||'16:9')).join('')}</select></div><div class="fld"><label for="f5">Plafond (crédits)</label><input id="f5" type="number" value="${esc(p.cap)}"></div><div class="fld"><label for="f6">Ville</label><input id="f6" value="${esc(p.city)}"></div></div>
+  <label class="ck"><input type="checkbox" id="f7" ${p.test?'checked':''}> Mode test (images 1K, clips 720p)</label>
+  <details class="av"><summary>Détails AV-WF-01 et finances (facultatif)</summary><div style="display:grid;gap:12px;margin-top:12px">
+   <div class="fld"><label for="q2">Objectif (Q2)</label><input id="q2" value="${esc(p.q2)}" dir="auto"></div><div class="fld"><label for="q4">Audience (Q4)</label><input id="q4" value="${esc(p.q4)}" dir="auto"></div>
+   <div class="r2"><div class="fld"><label for="q3">Preset</label><select id="q3">${Object.entries(PRESETS).map(([k,v])=>opt(k,p.preset,v)).join('')}</select></div><div class="fld"><label for="ql">Look</label><select id="ql">${Object.entries(LOOKS).map(([k,v])=>opt(k,p.look,v)).join('')}</select></div></div>
+   <div class="fld"><label for="q7">Faits fixes (un par ligne : fait : valeur — source)</label><textarea id="q7" rows="4" dir="auto">${esc(p.facts)}</textarea></div>
+   <div class="r2"><div class="fld"><label for="m1">Montant (DH)</label><input id="m1" type="number" value="${esc(p.amount)}"></div><div class="fld"><label for="m2">Taxe</label><select id="m2">${opt('HT',p.tax)}${opt('TTC',p.tax)}</select></div><div class="fld"><label for="m3">Encaissé</label><input id="m3" type="number" value="${esc(p.paid)}"></div></div>
+   <div class="fld"><label for="m4">Journal de dépense (étape | moteur | crédits)</label><textarea id="m4" rows="3">${esc(p.spend)}</textarea></div>
+   <div class="fld"><label for="m5">Notes</label><textarea id="m5" rows="2" dir="auto">${esc(p.notes)}</textarea></div></div></details>
+  ${foot(id,'pDel')}`,
+  ()=>{const name=$('#f1').value.trim();if(!name)return false;
+    const d={name,client:$('#f2').value,deliv:$('#f3').value,format:$('#f4').value,cap:+$('#f5').value||0,city:$('#f6').value.trim(),test:$('#f7').checked,q2:$('#q2').value.trim(),q4:$('#q4').value.trim(),preset:$('#q3').value,look:$('#ql').value,facts:$('#q7').value,amount:+$('#m1').value||0,tax:$('#m2').value,paid:+$('#m3').value||0,spend:$('#m4').value,notes:$('#m5').value,updated:Date.now()};
+    if(id)W(()=>db.doc('projects/'+id).update(d),'Projet enregistré.');else{const nid=uid();W(()=>db.doc('projects/'+nid).set(Object.assign({stage:0,refs:[]},d)),'Projet créé : ajoute le plan et les finitions.').then(ok=>{if(ok){st.open=nid;st.tab=0;location.hash='projet';route()}})}});
+  sure('pDel',()=>{W(()=>db.doc('projects/'+id).delete(),'Projet supprimé.');location.hash='projets'});
+}
+function editClient(id){const c=id?cl(id):{};
+  form(`<h2>${id?'Modifier le client':'Nouveau client'}</h2><div class="fld"><label for="c1">Nom</label><input id="c1" value="${esc(c.name)}" required></div>
+  <div class="r2"><div class="fld"><label for="c2">Ville</label><input id="c2" value="${esc(c.city)}"></div><div class="fld"><label for="c3">Contact</label><input id="c3" value="${esc(c.contact)}"></div><div class="fld"><label for="c4">Téléphone</label><input id="c4" type="tel" value="${esc(c.phone)}"></div></div>
+  <div class="fld"><label for="c5">Notes</label><textarea id="c5" rows="3" dir="auto">${esc(c.notes)}</textarea></div>${foot(id,'cDel')}`,
+  ()=>{const name=$('#c1').value.trim();if(!name)return false;W(()=>db.doc('clients/'+(id||uid())).set({name,city:$('#c2').value.trim(),contact:$('#c3').value.trim(),phone:$('#c4').value.trim(),notes:$('#c5').value,updated:Date.now()}),'Client enregistré.')});
+  sure('cDel',()=>{if(P.some(p=>p.client===id)){msg('Ce client a des projets.');return}W(()=>db.doc('clients/'+id).delete())});
+}
+function editStyle(id){const s=id?S.find(x=>x.id===id):{kind:st.sk};
+  form(`<h2>${id?'Modifier la fiche':'Nouvelle fiche'}</h2><div class="r2"><div class="fld"><label for="s1">Catégorie</label><select id="s1">${Object.entries(SKINDS).map(([k,l])=>opt(k,s.kind,l)).join('')}</select></div><div class="fld"><label for="s6">Statut</label><input id="s6" value="${esc(s.status)}"></div></div>
+  <div class="fld"><label for="s2">Titre</label><input id="s2" value="${esc(s.title)}" required></div><div class="fld"><label for="s7">Lien (https)</label><input id="s7" type="url" value="${esc(s.link)}"></div>
+  <div class="fld"><label for="s3">Contenu</label><textarea id="s3" rows="12" dir="auto">${esc(s.body)}</textarea></div>${foot(id,'sDel')}`,
+  ()=>{const title=$('#s2').value.trim();if(!title)return false;W(()=>db.doc('styles/'+(id||uid())).set(Object.assign({},s,{kind:$('#s1').value,title,status:$('#s6').value.trim(),link:$('#s7').value.trim(),body:$('#s3').value,updated:Date.now()})),'Fiche enregistrée.')});
+  sure('sDel',()=>W(()=>db.doc('styles/'+id).delete()));
+}
+function editJ(id){const x=id?J.find(j=>j.id===id):{date:new Date().toLocaleDateString('sv-SE'),type:'defaut',statut:'proposé'};
+  form(`<h2>${id?'Entrée du journal':'Nouvelle entrée'}</h2><div class="r2"><div class="fld"><label for="j1">Date</label><input id="j1" type="date" value="${esc(x.date)}"></div><div class="fld"><label for="j2">Type</label><select id="j2">${Object.entries(JTYPES).map(([k,v])=>opt(k,x.type,v)).join('')}</select></div><div class="fld"><label for="j3">Statut</label><select id="j3">${JST.map(v=>opt(v,x.statut)).join('')}</select></div></div>
+  <div class="fld"><label for="j6">Ce qui s'est passé</label><textarea id="j6" rows="3" dir="auto">${esc(x.texte)}</textarea></div><div class="fld"><label for="j9">Cause</label><textarea id="j9" rows="2" dir="auto">${esc(x.cause)}</textarea></div>
+  <div class="fld"><label for="j7">Action proposée</label><textarea id="j7" rows="3" dir="auto">${esc(x.action)}</textarea></div>${foot(id,'jDel')}`,
+  ()=>{const texte=$('#j6').value.trim();if(!texte)return false;W(()=>db.doc('journal/'+(id||uid())).set(Object.assign({},x,{date:$('#j1').value,type:$('#j2').value,statut:$('#j3').value,texte,cause:$('#j9').value,action:$('#j7').value,updated:Date.now()})),'Journal enregistré.')});
+  sure('jDel',()=>W(()=>db.doc('journal/'+id).delete()));
+}
+
+/* ---------- NAVIGATION ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('dialog')||e.target.closest('#pv'))return;
+  const o=e.target.closest('[data-open]');if(o){st.open=o.dataset.open;st.tab=null;location.hash='projet';route();return}
+  const pf=e.target.closest('[data-pf]');if(pf){st.pf=pf.dataset.pf;renderProjects();return}
+  const sk=e.target.closest('[data-sk]');if(sk){st.sk=sk.dataset.sk;renderBiblio();return}
+  const jt=e.target.closest('[data-jt]');if(jt){st.jt=jt.dataset.jt;renderJournal();return}
+  const es=e.target.closest('[data-es]');if(es){editStyle(es.dataset.es);return}
+  const j=e.target.closest('[data-j]');if(j){editJ(j.dataset.j);return}
+  const c=e.target.closest('[data-client]');if(c){editClient(c.dataset.client)}
+});
+$('#bNew').onclick=()=>editProject(null);$('#bNewClient').onclick=()=>editClient(null);$('#bNewStyle').onclick=()=>editStyle(null);$('#bNewJ').onclick=()=>editJ(null);
+const VIEWS=['projets','projet','biblio','journal','clients'];
+function view(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='projets';if(v==='projet'&&!P.find(x=>x.id===st.open))v='projets';return v}
+function route(){const v=view();VIEWS.forEach(k=>$('#v-'+k).hidden=k!==v);document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='projet'?'projets':v)));renderAll()}
+function renderAll(){const v=view();if(v==='projets')renderProjects();else if(v==='projet')renderProject();else if(v==='biblio')renderBiblio();else if(v==='journal')renderJournal();else renderClients()}
+window.addEventListener('hashchange',route);route();
+
+/* ---------- BASE ---------- */
+(async()=>{
+  const host=await new Promise(r=>{let n=0;const t=setInterval(()=>{if(window.claude&&typeof window.claude.use==='function'){clearInterval(t);r(window.claude)}else if(++n>200){clearInterval(t);r(null)}},100)});
+  try{db=host?await host.use('db'):null}catch(e){db=null}
+  try{assets=host?await host.use('assets'):null}catch(e){assets=null}
+  try{mcp=host?await host.use('mcp'):null}catch(e){mcp=null}
+  try{sample=host?await host.use('sample'):null}catch(e){sample=null}
+  try{dict=host?await host.use('dictation'):null}catch(e){dict=null}
+  if(dict){$('#mic').hidden=false;dict.onFinal(({text})=>{const q=$('#q');q.value=(q.value?q.value:text.replace(/^ /,''))+(q.value?text:'')});dict.onState(({state})=>$('#mic').classList.toggle('on',state!=='idle'))}
+  paintAgent();
+  if(!db){msg('Base indisponible ici : ouvre le hub connecté sur claude.ai.');return}
+  const sub=(name,set)=>db.collection(name).onSnapshot(q=>{set(q.docs.map(d=>Object.assign({id:d.id},d.data())));L[name]=1;if(L.projects&&L.shots)msg('');renderAll()},e=>msg('Lecture « '+name+' » impossible : '+(e&&e.message||e)));
+  sub('projects',v=>P=v);sub('clients',v=>C=v);sub('styles',v=>S=v);sub('shots',v=>SH=v);sub('journal',v=>J=v);sub('runs',v=>RU=v);db.doc('settings/agent').onSnapshot(d=>{const v=d&&d.exists?d.data():null;AG={name:v?.name||'',logo:v?.logo||''};paintAgent()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
