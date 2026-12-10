@@ -1,46 +1,62 @@
 "use server";
 
+import { createClient as createPlainClient } from "@supabase/supabase-js";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { supabaseConfigured } from "@/lib/supabase/env";
+import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigured } from "@/lib/supabase/env";
 
 export type LoginState = {
-  step: "email" | "code";
+  step: "email" | "sent";
   email: string;
   error?: string;
 };
 
-function cleanEmail(v: FormDataEntryValue | null) {
-  return String(v ?? "").trim().toLowerCase();
+async function siteOrigin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
 }
 
-export async function sendCode(_prev: LoginState, form: FormData): Promise<LoginState> {
-  const email = cleanEmail(form.get("email"));
+export async function sendLink(_prev: LoginState, form: FormData): Promise<LoginState> {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
   if (!supabaseConfigured) return { step: "email", email, error: "Serveur pas encore configuré." };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return { step: "email", email, error: "Email invalide." };
   }
-  const supabase = await createClient();
-  // Le compte est créé à la première connexion, uniquement si l'email est dans staff :
-  // le trigger guard_staff_signup refuse tout autre email.
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+
+  // Flux « implicit » : le lien de l'email ouvre une session dans n'importe quel navigateur
+  // (application Gmail, Safari, app installée), sans dépendre d'un cookie posé ici.
+  const supabase = createPlainClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false },
+  });
+  // Le compte n'est créé que si l'email est dans staff (trigger guard_staff_signup).
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: true, emailRedirectTo: `${await siteOrigin()}/auth/confirm` },
+  });
   if (error) {
     const unknown = /signup|not allowed|not found|database error|non autorisé/i.test(error.message);
+    const rate = /rate|seconds|too many/i.test(error.message);
     return {
       step: "email",
       email,
-      error: unknown ? "Cet email n'a pas accès à Studio OS." : "Envoi impossible. Réessaie dans une minute.",
+      error: unknown
+        ? "Cet email n'a pas accès à Studio OS."
+        : rate
+          ? "Trop d'envois. Attends quelques minutes."
+          : "Envoi impossible. Réessaie dans une minute.",
     };
   }
-  return { step: "code", email };
+  return { step: "sent", email };
 }
 
-export async function verifyCode(prev: LoginState, form: FormData): Promise<LoginState> {
-  const token = String(form.get("code") ?? "").replace(/\D/g, "");
-  if (token.length < 6) return { ...prev, error: "Le code fait au moins 6 chiffres." };
+/** Reçoit la session du lien de l'email et la pose en cookies. */
+export async function openSession(accessToken: string, refreshToken: string) {
   const supabase = await createClient();
-  const { error } = await supabase.auth.verifyOtp({ email: prev.email, token, type: "email" });
-  if (error) return { ...prev, error: "Code faux ou expiré." };
+  const { error } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+  if (error) return { ok: false as const };
   redirect("/projets");
 }
 
