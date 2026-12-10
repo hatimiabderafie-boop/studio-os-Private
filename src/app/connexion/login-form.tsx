@@ -13,11 +13,11 @@ export function LoginForm() {
   if (state.step === "sent") {
     return (
       <div className="grid gap-4 text-center">
-        <MailCheck className="mx-auto size-12 text-acc" aria-hidden />
-        <p className="text-[15px]">
-          Email envoyé à <b>{state.email}</b>.
+        <MailCheck className="mx-auto size-10 text-fg" strokeWidth={1.5} aria-hidden />
+        <p className="text-[14.5px]">
+          Email envoyé à <b className="font-semibold">{state.email}</b>.
         </p>
-        <p className="text-sm text-mute">Ouvre-le et clique sur le lien. Tu arrives directement dans Studio OS.</p>
+        <p className="text-[13.5px] text-mute">Ouvre-le et clique sur le lien. Tu arrives directement dans Studio OS.</p>
         <form action={action}>
           <input type="hidden" name="email" value={state.email} />
           <Button type="submit" variant="ghost" disabled={pending} className="w-full">
@@ -30,7 +30,7 @@ export function LoginForm() {
 
   return (
     <form action={action} className="grid gap-4">
-      <label className="grid gap-1.5 text-sm font-semibold">
+      <label className="grid gap-1.5 text-[13px] font-medium text-mute">
         Email
         <input
           name="email"
@@ -40,10 +40,10 @@ export function LoginForm() {
           required
           defaultValue={state.email}
           placeholder="nom@exemple.com"
-          className="min-h-[52px] w-full rounded-[10px] border border-line bg-white px-4 text-[16px] outline-none focus:border-acc focus:ring-3 focus:ring-acc/15"
+          className="min-h-[46px] w-full rounded-lg border border-line bg-bg px-3.5 text-[16px] text-fg outline-none placeholder:text-faint focus:border-line-strong focus:ring-2 focus:ring-acc/40"
         />
       </label>
-      {state.error ? <p role="alert" className="text-sm font-medium text-bad">{state.error}</p> : null}
+      {state.error ? <p role="alert" className="text-[13px] font-medium text-bad">{state.error}</p> : null}
       <Button type="submit" variant="primary" size="lg" disabled={pending}>
         {pending ? "Envoi…" : "Recevoir le lien"}
       </Button>

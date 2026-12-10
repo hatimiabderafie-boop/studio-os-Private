@@ -22,7 +22,7 @@ export default async function StudioLayout({ children }: LayoutProps<"/">) {
     <div className="flex min-h-dvh flex-col md:flex-row">
       <Sidebar email={email} />
       <MobileTop email={email} />
-      <main className="mx-auto flex w-full max-w-[1320px] min-w-0 flex-1 flex-col gap-5 px-4 pt-5 pb-28 md:px-[clamp(16px,3vw,40px)] md:pt-7 md:pb-16">
+      <main className="mx-auto flex w-full max-w-[1200px] min-w-0 flex-1 flex-col gap-5 px-4 pt-5 pb-28 md:px-10 md:pt-8 md:pb-16">
         {children}
       </main>
       <BottomBar />

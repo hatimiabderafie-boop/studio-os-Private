@@ -33,19 +33,19 @@ export default async function BibliothequePage({ searchParams }: PageProps<"/bib
       />
 
       <nav aria-label="Catégories">
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-white p-1 md:inline-flex">
+        <div className="grid grid-cols-3 gap-1 rounded-lg border border-line bg-surface p-1 md:inline-flex">
           {KINDS.map(({ kind, label }) => (
             <Link
               key={kind}
               href={`/bibliotheque?type=${kind}`}
               aria-current={kind === current ? "page" : undefined}
               className={cn(
-                "flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] px-3.5 text-sm font-semibold",
-                kind === current ? "bg-acc text-white" : "text-mute hover:bg-slate-50 hover:text-ink",
+                "flex min-h-[34px] items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-medium transition-colors",
+                kind === current ? "bg-raised text-fg shadow-[inset_0_0_0_1px_var(--color-line-strong)]" : "text-mute hover:text-fg",
               )}
             >
               {label}
-              <span className={cn("text-xs tabular-nums", kind === current ? "text-white/75" : "text-slate-400")}>
+              <span className={cn("text-[11.5px] tabular-nums", kind === current ? "text-mute" : "text-faint")}>
                 {counts[kind]}
               </span>
             </Link>
@@ -58,16 +58,16 @@ export default async function BibliothequePage({ searchParams }: PageProps<"/bib
       ) : shown.length === 0 ? (
         <EmptyState title="Rien ici pour l'instant" />
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
           {shown.map((item) => (
             <Link key={item.id} href={`/bibliotheque/${item.id}`} className="group">
-              <Card className="flex h-full flex-col gap-3 p-4 transition-shadow group-hover:border-acc group-hover:shadow-[0_8px_28px_rgb(47_91_255/0.12)]">
+              <Card className="flex h-full flex-col gap-3 p-4 transition-colors group-hover:border-line-strong group-hover:bg-raised/40">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-[17px]">{item.titre}</h2>
-                  {item.lien ? <ExternalLink className="mt-0.5 size-4 shrink-0 text-slate-400" aria-label="Lien" /> : null}
+                  <h2 className="text-[15px]">{item.titre}</h2>
+                  {item.lien ? <ExternalLink className="mt-0.5 size-4 shrink-0 text-faint" aria-label="Lien" /> : null}
                 </div>
                 {item.statut ? <Chip tone={statusTone(item.statut)} className="self-start">{item.statut}</Chip> : null}
-                <p className="line-clamp-3 whitespace-pre-line text-sm text-mute">{item.body}</p>
+                <p className="line-clamp-3 whitespace-pre-line text-[13px] leading-relaxed text-mute">{item.body}</p>
               </Card>
             </Link>
           ))}

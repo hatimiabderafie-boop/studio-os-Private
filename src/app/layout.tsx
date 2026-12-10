@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: { default: "Studio OS", template: "%s · Studio OS" },
   description: "Production vidéo IA immobilier — HA REAL ESTATE AGENCY",
   applicationName: "Studio OS",
-  appleWebApp: { capable: true, title: "Studio OS", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Studio OS", statusBarStyle: "black" },
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#09090b",
   width: "device-width",
   initialScale: 1,
 };

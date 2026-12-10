@@ -27,11 +27,11 @@ export default async function LibraryItemPage({ params }: PageProps<"/bibliotheq
       </Link>
       <Card className="grid max-w-3xl gap-4 p-5 md:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <Chip tone="blue">{kindLabel}</Chip>
+          <Chip>{kindLabel}</Chip>
           {item.statut ? <Chip tone={statusTone(item.statut)}>{item.statut}</Chip> : null}
         </div>
-        <h1 className="text-[clamp(24px,3vw,30px)]">{item.titre}</h1>
-        <div className="whitespace-pre-line text-[15px] leading-relaxed text-slate-700">{item.body}</div>
+        <h1 className="text-[22px] md:text-[26px]">{item.titre}</h1>
+        <div className="whitespace-pre-line text-[14.5px] leading-relaxed text-fg/85">{item.body}</div>
         {item.lien ? (
           <a href={item.lien} target="_blank" rel="noreferrer" className={buttonClass("secondary", "md", "self-start")}>
             <ExternalLink className="size-4" aria-hidden />
