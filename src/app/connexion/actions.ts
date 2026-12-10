@@ -21,10 +21,11 @@ export async function sendCode(_prev: LoginState, form: FormData): Promise<Login
     return { step: "email", email, error: "Email invalide." };
   }
   const supabase = await createClient();
-  // shouldCreateUser: false — aucun compte n'est créé depuis cette page.
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  // Le compte est créé à la première connexion, uniquement si l'email est dans staff :
+  // le trigger guard_staff_signup refuse tout autre email.
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
   if (error) {
-    const unknown = /signup|not allowed|not found/i.test(error.message);
+    const unknown = /signup|not allowed|not found|database error|non autorisé/i.test(error.message);
     return {
       step: "email",
       email,

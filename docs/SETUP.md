@@ -28,12 +28,12 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 2. Auth → Sign In / Providers : **désactiver « Allow new users to sign up »**.
 3. Auth → URL Configuration : Site URL = URL Vercel ; Redirect URLs = `https://<url>/auth/confirm`.
 4. Auth → Email Templates → Magic Link : coller `supabase/templates/magic_link.html`.
-5. Donner l'accès : `node --env-file=.env.local scripts/add-staff.mjs email "Nom"` (une fois par personne).
+5. Donner l'accès : `insert into public.staff (email, nom) values ('email', 'Nom');`. Le compte se crée à la première connexion ; tout email hors `staff` est refusé par le trigger `guard_staff_signup`.
 
 ## Sécurité
 
 - Chaque table a la RLS : accès complet si l'email connecté est dans `staff`, rien sinon.
-- La connexion ne crée jamais de compte (`shouldCreateUser: false` + inscriptions désactivées).
+- Un compte ne peut exister que pour un email de `staff` (trigger sur `auth.users`), même si les inscriptions restent ouvertes côté Auth.
 - Le portail client (Phase 3) passera par le serveur avec un token signé (`client_reviews`).
 
 ## Local
