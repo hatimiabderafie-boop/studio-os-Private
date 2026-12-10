@@ -10,6 +10,7 @@
 | `src/components/` | Menu, composants UI (style shadcn) |
 | `supabase/migrations/` | Schéma §5 + RLS + bucket `studio` + seed de la bibliothèque |
 | `supabase/templates/magic_link.html` | Email de connexion (code à 6 chiffres + lien) |
+| `scripts/gen_library_seed.py` | Regénère la migration de seed de la bibliothèque |
 
 ## Variables d'environnement
 
