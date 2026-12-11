@@ -21,7 +21,9 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel + local | non |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) + Vercel (images du portail client), type Sensitive | **oui** |
-| `ANTHROPIC_API_KEY` | Vercel (agent personnel) + Fly (lecteurs du plan) | **oui** |
+| `ANTHROPIC_API_KEY` | Vercel (agent personnel) + worker (lecteurs du plan, vérificateurs) | **oui** |
+| `HIGGSFIELD_API_KEY` | worker (images et clips) — le connecteur reste à écrire avec la doc officielle | **oui** |
+| `CLAUDE_VERIFIER_MODEL` | worker (défaut `claude-sonnet-5-5`) | non |
 | `GITHUB_DISPATCH_TOKEN` | Vercel (lancer le worker GitHub Actions, droit Actions : write sur le repo) | **oui** |
 | `FLY_API_TOKEN` | Vercel (réveiller le worker) | **oui** |
 | `FLY_WORKER_APP` | Vercel (`studio-os-worker`) | non |

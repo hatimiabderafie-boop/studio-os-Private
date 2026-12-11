@@ -2,13 +2,20 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { checkBudget, estimateImages, projectBudget } from "@/lib/spend";
+import { checkBudget, estimateClips, estimateImages, projectBudget } from "@/lib/spend";
+import { wakeWorker } from "@/lib/worker";
 import type { ActionResult } from "./plan3d-actions";
 
-const NOT_WIRED =
-  "Génération pas encore branchée : il faut la clé API Higgsfield (et vérifier sa documentation officielle). Aucun crédit dépensé.";
+async function enqueue(projectId: string, action: "images" | "videos", shotIds: string[] | null, info: string | null): Promise<ActionResult> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("jobs").insert({ project_id: projectId, action, shot_ids: shotIds ?? [] });
+  if (error) return { error: error.code === "23505" ? "Une production est déjà en cours." : "Lancement impossible." };
+  const awake = await wakeWorker();
+  revalidatePath(`/projets/${projectId}`);
+  return { ok: true, info: info ?? (awake ? undefined : "Job en file d'attente : le worker n'est pas encore installé.") };
+}
 
-/** Lancer (ou refaire) des images : contrôle du plafond d'abord (§2.2), puis génération (Phase 3, clé Higgsfield). */
+/** Lancer (ou refaire) des images : le plafond est contrôlé ici (§2.2) puis encore par le worker avant chaque appel. */
 export async function requestImages(projectId: string, shotIds: string[] | null): Promise<ActionResult> {
   const supabase = await createClient();
   const { data: p } = await supabase.from("projects").select("path_ok").eq("id", projectId).maybeSingle();
@@ -18,10 +25,24 @@ export async function requestImages(projectId: string, shotIds: string[] | null)
   const { count } = await q;
   if (!count) return { error: "Aucune image à produire." };
   const b = await projectBudget(supabase, projectId);
-  const cost = estimateImages(count, b.test);
-  const check = checkBudget(b.depense, b.plafond, cost);
+  const check = checkBudget(b.depense, b.plafond, estimateImages(count, b.test));
   if (!check.allowed) return { error: check.message ?? "Refusé." };
-  return { error: NOT_WIRED, info: check.message ?? undefined };
+  return enqueue(projectId, "images", shotIds, check.message);
+}
+
+/** Lancer les clips : exige les 2 validations (Moi + Client) de toutes les images. */
+export async function requestVideos(projectId: string): Promise<ActionResult> {
+  const supabase = await createClient();
+  const { data: shots } = await supabase.from("shots").select("img_path, valid_me, valid_client, clip_path").eq("project_id", projectId);
+  if (!shots || shots.length < 2) return { error: "Il faut au moins 2 images." };
+  if (shots.some((s) => !s.img_path || !s.valid_me || !s.valid_client))
+    return { error: "Toutes les images doivent être validées par toi et par le client avant les vidéos." };
+  const todo = shots.slice(0, -1).filter((s) => !s.clip_path).length;
+  if (!todo) return { error: "Tous les clips existent déjà." };
+  const b = await projectBudget(supabase, projectId);
+  const check = checkBudget(b.depense, b.plafond, estimateClips(todo, b.test));
+  if (!check.allowed) return { error: check.message ?? "Refusé." };
+  return enqueue(projectId, "videos", null, check.message);
 }
 
 export async function setValidation(
