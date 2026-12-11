@@ -19,6 +19,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 
+from .errors import Blocked
 from .supa import Supa
 
 POLL_SECONDS = 5
@@ -54,10 +55,6 @@ class Job:
         if result is not None:
             patch["result"] = result
         self.db.update("jobs", f"id=eq.{self.id}", patch)
-
-
-class Blocked(Exception):
-    """Arrêt normal avec une raison claire pour Abderafie (ex. plafond, clé manquante)."""
 
 
 def run_job(db: Supa, job: Job):

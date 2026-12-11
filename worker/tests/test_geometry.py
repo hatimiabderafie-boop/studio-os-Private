@@ -27,3 +27,10 @@ def test_repaired_path_is_continuous():
     spec, segs, report, _ = planner.repair(copy.deepcopy(SPEC))
     assert all(s.seconds >= 5 for s in segs)
     assert report["seconds_total"] == sum(s.seconds for s in segs) or abs(report["seconds_total"] - sum(s.seconds for s in segs)) < 1e-6
+
+
+def test_blocked_is_same_class_when_main_runs_as_script():
+    # Régression : `python -m studio_worker.main` ne doit pas dupliquer la classe Blocked.
+    from studio_worker import errors, jobs_plan3d, main
+
+    assert jobs_plan3d.Blocked is errors.Blocked is main.Blocked

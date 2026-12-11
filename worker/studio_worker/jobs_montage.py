@@ -16,7 +16,7 @@ import re
 import subprocess
 import unicodedata
 
-from .main import Blocked
+from .errors import Blocked
 
 FONT = os.environ.get("STUDIO_FONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920)}

@@ -7,7 +7,7 @@ import os
 
 from . import plan3d
 from .defaults import complete
-from .main import Blocked
+from .errors import Blocked
 
 
 def handle(db, job, work: str) -> dict:
