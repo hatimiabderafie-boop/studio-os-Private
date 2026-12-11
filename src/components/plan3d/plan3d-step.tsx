@@ -71,6 +71,32 @@ export async function Plan3dStep({ project }: { project: Project }) {
         </Section>
       ) : null}
 
+      {shots.some((s) => s.src_path) && (
+        <Section title={`Images du trajet · ${shots.length} points de passage`}>
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {shots.map((s) => {
+              const u = s.src_path ? urls[s.src_path] : null;
+              return (
+                <li key={s.id} className="grid gap-1.5">
+                  {u ? (
+                    <a href={u} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border border-line">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={u} alt={`Point ${s.n}`} loading="lazy" className="aspect-video w-full object-cover" />
+                    </a>
+                  ) : (
+                    <div className="aspect-video rounded-lg bg-raised" />
+                  )}
+                  <p className="text-[12.5px] text-mute">
+                    <b className="font-medium text-fg">{s.n}</b>
+                    {s.scene ? ` · ${s.scene}` : ""}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
+
       {segments.length > 0 && (
         <Section title={`Aperçus du mouvement · ${segments.length} segments`}>
           <ol className="grid gap-4 md:grid-cols-2">
