@@ -19,8 +19,8 @@ from . import archgen as A
 from .geometry import CAM_Z
 
 QUALITY = {
-    # §6 : mode test = aperçus 960×540 ; livraison = 1280×720
-    "test": dict(still=(960, 540), still_samples=48, prev=(960, 540), prev_samples=4),
+    # mode test = images 1280×720 (base des images réalistes) ; aperçus vidéo 960×540 ; livraison = 1920×1080
+    "test": dict(still=(1280, 720), still_samples=72, prev=(960, 540), prev_samples=4),
     "final": dict(still=(1920, 1080), still_samples=160, prev=(1280, 720), prev_samples=10),
 }
 LENS = 21.0
