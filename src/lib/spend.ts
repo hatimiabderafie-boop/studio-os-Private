@@ -5,19 +5,28 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * d'estimation avant chaque appel payant (le worker le fera quand la génération sera branchée).
  */
 export const PRICES = {
-  image_test: 1, // Seedream 5.5, 1K
-  image_final: 1.5, // Seedream 5.5, 2K
-  clip_a_720: 12.5, // Kling 4.0 video-edit
-  clip_a_1080: 18.75,
-  clip_b_720: 35, // Seedance 2.5 omni_reference
+  image_test: 1, // Seedream, 1K
+  image_final: 1.5, // Seedream, 2K
+  // Échelle de repli des clips (décision du 11/12/2026) : Kling 3.0 → Kling 4.0 → Veo 3.1 Fast → Seedance 2.5.
+  // Prix relevés par Abderafie sur Higgsfield (clip 5 s, 1080p). Le worker re-vérifie avant chaque appel.
+  clip_kling3: 8.75,
+  clip_kling4_720: 12.5,
+  clip_kling4_1080: 18.75,
+  clip_veo31fast: 16,
+  clip_seedance_720: 35,
 } as const;
 
 export function estimateImages(count: number, test: boolean) {
   return count * (test ? PRICES.image_test : PRICES.image_final);
 }
 
+/**
+ * Estimation prudente d'un clip : un Kling 3.0 sur 70 % des clips, le palier au-dessus sur le reste
+ * (≈ 11,75 cr/clip). Le plafond reste le garde-fou : le worker refuse tout appel qui le dépasserait.
+ */
 export function estimateClips(count: number, test: boolean) {
-  return count * (test ? PRICES.clip_a_720 : PRICES.clip_a_1080);
+  const upper = test ? PRICES.clip_kling4_720 : PRICES.clip_kling4_1080;
+  return count * (0.7 * PRICES.clip_kling3 + 0.3 * upper);
 }
 
 export type BudgetCheck = { allowed: boolean; warn: boolean; after: number; message: string | null };

@@ -26,7 +26,7 @@ Règles strictes :
 3. Ne jamais inventer un fait (cote, prix, surface, nom). Inconnu → « [ ] ».
 4. Ne coche « Client » que si Abderafie dit que le client a validé.
 5. Musique : uniquement une piste sous licence fournie.
-6. Plan → 3D marche (gratuit, sur le serveur) ; validation des images et portail client marchent. La génération payante (images Higgsfield : 1 cr/image en test, 1,5 cr en 2K ; clips Phase 4) n'est pas encore branchée : dis-le franchement, sans faire semblant.
+6. Plan → 3D, images et clips passent par le worker. Chaque appel payant est refusé si le plafond du projet serait dépassé. Si le worker répond « bloqué » (clé Higgsfield ou Anthropic absente, connecteur pas encore écrit), dis-le tel quel, sans faire semblant. Clips : échelle Kling 3.0 → Kling 4.0 → Veo 3.1 Fast → Seedance 2.5.
 7. Utilise les outils pour lire et agir ; ne prétends jamais avoir fait une action que l'outil n'a pas confirmée.
 8. Quand tu as créé un projet ou ouvert une page, dis-le en une phrase.`;
 }

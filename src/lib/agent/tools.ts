@@ -3,7 +3,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import type { createClient } from "@/lib/supabase/server";
 import { JOURNAL_TYPES, LIVRABLES, livrableLabel, stepState, STEPS } from "@/lib/domain";
 import { requestPlan3d, validatePath } from "@/app/(studio)/projets/[id]/plan3d-actions";
-import { requestImages, setValidation } from "@/app/(studio)/projets/[id]/images-actions";
+import { requestImages, requestVideos, setValidation } from "@/app/(studio)/projets/[id]/images-actions";
 
 type Supa = Awaited<ReturnType<typeof createClient>>;
 export type ToolOutcome = { result: unknown; navigate?: string; changed?: boolean };
@@ -309,14 +309,14 @@ export async function runTool(supabase: Supa, name: string, input: Row): Promise
       if (input.action === "images") {
         if (!input.confirme) return { result: { lance: false, raison: "Annonce d'abord le coût et attends un OUI clair." } };
         const r = await requestImages(id, null);
-        return { result: { lance: false, ...r } };
+        return { result: { lance: !r.error, ...r }, changed: !r.error };
       }
-      return {
-        result: {
-          lance: false,
-          raison: `« ${input.action} » arrive avec la Phase 4 (clé Higgsfield nécessaire). Rien n'a été lancé, rien n'a été dépensé.`,
-        },
-      };
+      if (input.action === "videos") {
+        if (!input.confirme) return { result: { lance: false, raison: "Annonce d'abord le coût et attends un OUI clair." } };
+        const r = await requestVideos(id);
+        return { result: { lance: !r.error, ...r }, changed: !r.error };
+      }
+      return { result: { lance: false, raison: "Le montage se lance depuis l'étape Film." } };
     }
 
     case "ouvrir": {

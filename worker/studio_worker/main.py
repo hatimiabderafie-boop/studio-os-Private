@@ -65,8 +65,12 @@ def run_job(db: Supa, job: Job):
             from .jobs_plan3d import handle
         elif action == "montage":
             from .jobs_montage import handle
+        elif action == "images":
+            from .jobs_images import handle
+        elif action == "videos":
+            from .jobs_videos import handle
         else:
-            raise Blocked(f"L'action « {action} » arrive avec la Phase 3/4 (clé Higgsfield nécessaire).")
+            raise Blocked(f"L'action « {action} » n'est pas gérée par le worker.")
         result = handle(db, job, work)
         job.finish("terminé", None, result)
         job.log("Terminé.")
