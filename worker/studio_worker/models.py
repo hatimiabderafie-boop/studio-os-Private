@@ -44,3 +44,13 @@ def next_rung(model: str | None) -> str | None:
         return LADDER[0]
     i = LADDER.index(model)
     return LADDER[i + 1] if i + 1 < len(LADDER) else None
+
+
+# Prix réels « preflight » en CRÉDITS DU PLAN, clip de 5 s, son coupé (relevés par Abderafie le 13/12/2026).
+# Mode session : le plafond d'un projet est en crédits du plan, comme dans l'application.
+SESSION_PRICE = {
+    "kling_3": 6.25,        # Kling v3.0 std
+    "kling_o3": 5.00,       # Kling 3.0 Omni std — prix relevé pour image_reference ; video-edit à re-vérifier
+    "seedance_25": 35.0,    # Seedance 2.5 720p
+    "image": 0.75,          # gpt_image_2_6, une image
+}

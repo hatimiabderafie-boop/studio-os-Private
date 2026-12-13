@@ -15,9 +15,10 @@ class Ledger:
         self.spent = sum(float(r["credits"]) for r in rows)
         self.job_cost = 0.0
         self._warned = False
+        self.open_cost = 0.0  # tâches préparées mais pas encore payées (mode session)
 
     def check(self, estimate: float):
-        """Appelé AVANT chaque appel payant."""
+        """Appelé AVANT chaque appel payant. `estimate` inclut déjà les tâches ouvertes en mode session."""
         after = self.spent + estimate
         if after > self.plafond:
             raise Blocked(

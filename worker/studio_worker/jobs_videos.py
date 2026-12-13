@@ -36,6 +36,9 @@ def handle(db, job, work: str, provider=None, verify=None) -> dict:
     p = (db.select("projects", f"id=eq.{pid}&select=*") or [None])[0]
     if not p:
         raise Blocked("Projet introuvable.")
+    if provider is None and (os.environ.get("GEN_MODE") or p.get("gen_mode") or "session") == "session":
+        from . import session_stages
+        return session_stages.clips(db, job, work, verify)
     shots = db.select("shots", f"project_id=eq.{pid}&select=*&order=n") or []
     if len(shots) < 2:
         raise Blocked("Il faut au moins 2 images pour faire un clip.")
