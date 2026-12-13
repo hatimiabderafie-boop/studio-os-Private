@@ -1,6 +1,6 @@
 """
 Modèles de génération et échelle de repli (décision d'Abderafie, 11/12/2026) :
-Kling 3.0 → Kling 4.0 → Veo 3.1 Fast → Seedance 2.5. Chaque clip commence par le moins cher ;
+Kling 3.0 → Kling O3 (video-edit) → Seedance 2.5. Chaque clip commence par le moins cher ;
 si le vérificateur dit « À REFAIRE », on passe au palier du dessus.
 
 Prix relevés par Abderafie sur l'interface Higgsfield le 11/12/2026 (clip 5 s, 1080p, sans audio).
