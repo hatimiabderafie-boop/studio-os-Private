@@ -65,6 +65,16 @@ class Supa:
             fh.write(data if isinstance(data, (bytes, bytearray)) else json.dumps(data).encode())
         return local
 
+    def sign(self, path: str, ttl: int = 86400) -> str:
+        """Lien public temporaire (le bucket est privé) : la session de génération en a besoin pour importer les médias."""
+        out = self._req("POST", f"/storage/v1/object/sign/{BUCKET}/{urllib.parse.quote(path)}", {"expiresIn": ttl})
+        return self.url + "/storage/v1" + out["signedURL"]
+
+    def download_url(self, url: str, local: str):
+        with urllib.request.urlopen(url, timeout=300) as r, open(local, "wb") as fh:
+            fh.write(r.read())
+        return local
+
     def remove_prefix(self, prefix: str):
         items = self._req("POST", f"/storage/v1/object/list/{BUCKET}", {"prefix": prefix, "limit": 1000}) or []
         names = [f"{prefix.rstrip('/')}/{i['name']}" for i in items if i.get("id")]

@@ -21,6 +21,9 @@ def handle(db, job, work: str, provider=None, verify=None) -> dict:
     p = (db.select("projects", f"id=eq.{pid}&select=*") or [None])[0]
     if not p:
         raise Blocked("Projet introuvable.")
+    if provider is None and (os.environ.get("GEN_MODE") or p.get("gen_mode") or "session") == "session":
+        from . import session_stages
+        return session_stages.images(db, job, work, verify)
     if not p.get("path_ok"):
         raise Blocked("Le trajet n'est pas validé : valide-le avant de générer les images.")
     ids = job.row.get("shot_ids") or []
