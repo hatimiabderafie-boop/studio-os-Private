@@ -7,12 +7,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const PRICES = {
   image_test: 1, // Seedream, 1K
   image_final: 1.5, // Seedream, 2K
-  // Échelle de repli des clips (décision du 11/12/2026) : Kling 3.0 → Kling 4.0 → Veo 3.1 Fast → Seedance 2.5.
-  // Prix relevés par Abderafie sur Higgsfield (clip 5 s, 1080p). Le worker re-vérifie avant chaque appel.
+  // Échelle de repli des clips : Kling 3.0 → Kling O3 (video-edit) → Seedance 2.5 (Veo n'est pas dans l'API publique).
+  // ATTENTION : ces prix sont ceux de l'APPLICATION (crédits). L'API facture en dollars, solde séparé : le worker
+  // utilise l'estimation officielle (POST /estimate) et applique le plafond dans cette unité.
   clip_kling3: 8.75,
   clip_kling4_720: 12.5,
   clip_kling4_1080: 18.75,
-  clip_veo31fast: 16,
   clip_seedance_720: 35,
 } as const;
 
