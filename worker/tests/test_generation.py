@@ -164,7 +164,7 @@ def test_videos_start_cheap_and_climb_ladder(tmp_path):
     verdicts = iter([{"verdict": "À REFAIRE", "score": 4, "cause": "morphing"}, {"verdict": "OK", "score": 9, "cause": ""}])
     fk = Fake(str(tmp_path))
     res = jobs_videos.handle(db, Job("P"), str(tmp_path), fk, lambda *a, **k: next(verdicts))
-    assert [c[1] for c in fk.calls] == ["kling_3", "kling_4"]
+    assert [c[1] for c in fk.calls] == ["kling_3", "kling_o3"]
     assert res["clips"] == 1 and res["a_verifier"] == []
     assert res["credits"] == 8.75 + 18.75
     assert db.select("shots", "id=eq.s1")[0]["method"] == "A"
@@ -181,5 +181,5 @@ def test_videos_stop_when_budget_gone_keeps_best(tmp_path):
 
 
 def test_ladder_order():
-    assert models.LADDER == ["kling_3", "kling_4", "veo_31_fast", "seedance_25"]
+    assert models.LADDER == ["kling_3", "kling_o3", "seedance_25"]
     assert models.next_rung("seedance_25") is None

@@ -9,24 +9,33 @@ Ce sont des références : avant chaque appel payant, `provider.estimate_*` fait
 
 from __future__ import annotations
 
-LADDER = ["kling_3", "kling_4", "veo_31_fast", "seedance_25"]
+LADDER = ["kling_3", "kling_o3", "seedance_25"]
+# Veo 3.1 Fast n'existe PAS dans l'API publique Higgsfield (doc officielle du 13/12/2026) : il est retiré de l'échelle.
 
-# (modèle, résolution) -> crédits pour un clip de la durée standard du modèle
+# Points d'accès documentés (https://docs.higgsfield.ai) — chemin relatif à https://api.higgsfield.ai
+ENDPOINT = {
+    "kling_3": {"std": "kling-video/v3.0/std/image-to-video", "pro": "kling-video/v3.0/pro/image-to-video"},
+    "kling_o3": "kling-video/o3/video-edit",
+    "seedance_25": "bytedance/seedance-2.5/reference-to-video",
+    "grok": "xai/grok-imagine-image-2.0",
+    "qwen": "alibaba/qwen-image-3/edit",
+}
+
+# Prix relevés sur l'APPLICATION Higgsfield (crédits, 5 s) : repères d'affichage uniquement.
+# L'API facture en DOLLARS sur un solde séparé et donne le vrai prix par POST /estimate/{endpoint} :
+# le worker ne s'appuie que sur cette estimation (CLAUDE.md §2.2).
 CLIP_PRICE = {
     ("kling_3", "1080p"): 8.75,
-    ("kling_4", "720p"): 12.5,
-    ("kling_4", "1080p"): 18.75,
-    ("veo_31_fast", "1080p"): 16.0,   # 4 s
-    ("seedance_25", "720p"): 35.0,    # prix CLAUDE.md §6
+    ("kling_o3", "1080p"): 18.75,
+    ("seedance_25", "720p"): 35.0,
 }
-IMAGE_PRICE = {("seedream", "1K"): 1.0, ("seedream", "2K"): 1.5}
 
-# shots.method n'accepte que 'A' / 'B' : A = famille Kling (video-edit), B = les autres
-METHOD = {"kling_3": "A", "kling_4": "A", "veo_31_fast": "B", "seedance_25": "B"}
+# shots.method n'accepte que 'A' / 'B' : A = Kling (video-edit sur l'aperçu 3D), B = Seedance (omni_reference)
+METHOD = {"kling_3": "A", "kling_o3": "A", "seedance_25": "B"}
 
 
 def clip_price(model: str, res: str) -> float | None:
-    """Prix de référence, ou None s'il n'a jamais été relevé (il faut alors l'estimation du fournisseur)."""
+    """Repère d'affichage (crédits de l'application), ou None si jamais relevé."""
     return CLIP_PRICE.get((model, res))
 
 

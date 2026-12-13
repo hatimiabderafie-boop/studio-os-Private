@@ -9,7 +9,7 @@ from .errors import Blocked
 from .ledger import Ledger
 from .provider import get_provider
 
-IMAGE_MODEL = "seedream"
+IMAGE_MODEL = "image"
 
 
 def _res(project: dict) -> str:

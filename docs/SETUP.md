@@ -22,7 +22,8 @@ Voir `.env.example`. Local : copier en `.env.local`. Vercel : Project → Settin
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel + local | non (protégé par RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Fly (worker) + Vercel (images du portail client), type Sensitive | **oui** |
 | `ANTHROPIC_API_KEY` | Vercel (agent personnel) + worker (lecteurs du plan, vérificateurs) | **oui** |
-| `HIGGSFIELD_API_KEY` | worker (images et clips) — le connecteur reste à écrire avec la doc officielle | **oui** |
+| `HIGGSFIELD_API_KEY` | worker (images et clips), format `key_id:key_secret` (console.higgsfield.ai). L'API facture en **dollars**, solde séparé de l'abonnement | **oui** |
+| `HIGGSFIELD_IMAGE_MODEL` / `HIGGSFIELD_KLING_MODE` | worker : `grok` (défaut) ou `qwen` ; `std` (défaut) ou `pro` | non |
 | `CLAUDE_VERIFIER_MODEL` | worker (défaut `claude-sonnet-5-5`) | non |
 | `GITHUB_DISPATCH_TOKEN` | Vercel (lancer le worker GitHub Actions, droit Actions : write sur le repo) | **oui** |
 | `FLY_API_TOKEN` | Vercel (réveiller le worker) | **oui** |
